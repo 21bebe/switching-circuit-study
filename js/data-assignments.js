@@ -418,17 +418,38 @@ window.SwitchStudy = window.SwitchStudy || {};
             <tr><td>1</td><td>1</td><td>1</td><td class="col-sep hi-1">1</td><td class="col-sep">0</td><td class="col-sep hi-1">1</td></tr>
           </tbody>
         </table></div>
+        <div class="grid-2">
+          <div class="table-wrap"><table class="logic-table">
+            <thead><tr><th colspan="3">T のカルノー図</th></tr><tr><th>g<sub>1</sub>g<sub>2</sub> ＼ Q</th><th>0</th><th>1</th></tr></thead>
+            <tbody>
+              <tr><td><strong>00</strong></td><td>0</td><td class="hi-1">1</td></tr>
+              <tr><td><strong>01</strong></td><td class="hi-1">1</td><td class="hi-1">1</td></tr>
+              <tr><td><strong>11</strong></td><td class="hi-1">1</td><td>0</td></tr>
+              <tr><td><strong>10</strong></td><td>0</td><td>0</td></tr>
+            </tbody>
+          </table></div>
+          <div class="table-wrap"><table class="logic-table">
+            <thead><tr><th colspan="3">D のカルノー図</th></tr><tr><th>g<sub>1</sub>g<sub>2</sub> ＼ Q</th><th>0</th><th>1</th></tr></thead>
+            <tbody>
+              <tr><td><strong>00</strong></td><td>0</td><td>0</td></tr>
+              <tr><td><strong>01</strong></td><td class="hi-1">1</td><td>0</td></tr>
+              <tr><td><strong>11</strong></td><td class="hi-1">1</td><td class="hi-1">1</td></tr>
+              <tr><td><strong>10</strong></td><td>0</td><td class="hi-1">1</td></tr>
+            </tbody>
+          </table></div>
+        </div>
         <div class="formula-block">
           <strong>T-FF の入力方程式：</strong> T = ${ov('g<sub>1</sub>')}Q + g<sub>2</sub>${ov('Q')}<br>
           <strong>D-FF の入力方程式：</strong> D = g<sub>1</sub>Q + g<sub>2</sub>${ov('Q')}
         </div>
 
-        <h4>[5.4] SR-FF を用いた D-FF の設計</h4>
+        <h4>[5.4] SR-FF を用いた D-FF の設計（図5.19）</h4>
         <p>D-FF の特性方程式 <span class="formula">Q<sup>+</sup> = D = D(Q+${ov('Q')}) = DQ + D${ov('Q')}</span> を応用方程式 <span class="formula">Q<sup>+</sup> = g<sub>1</sub>Q + g<sub>2</sub>${ov('Q')}</span> に対応させると <strong>g<sub>1</sub> = D, g<sub>2</sub> = D</strong>。SR-FF の入力方程式に代入して：</p>
         <div class="formula-block">
-          S = g<sub>2</sub>${ov('Q')} = D${ov('Q')},　R = ${ov('g<sub>1</sub>')}Q = ${ov('D')}Q　（簡単化すると <strong>S = D, R = ${ov('D')}</strong>）
+          <strong>S = g<sub>2</sub>${ov('Q')} = D${ov('Q')},　　R = ${ov('g<sub>1</sub>')}Q = ${ov('D')}Q</strong>
         </div>
-        <div class="diagram-box">${D.srToD()}<div class="diagram-caption">SR-FF による D-FF の構成（図5.19）</div></div>
+        <p style="font-size:13.5px;color:var(--ink-secondary);">※ クロック入力 Cp を含めると、3入力ANDゲート2個を用いて <span class="formula">S = D·Cp·${ov('Q')}</span>、<span class="formula">R = ${ov('D')}·Cp·Q</span> の形（教科書 図5.19）になります。</p>
+        <div class="diagram-box">${D.srToD()}<div class="diagram-caption">SR-FF による D-FF の構成（図5.19：S = D·Cp·Q̄, R = D̄·Cp·Q）</div></div>
       `
     },
     {
