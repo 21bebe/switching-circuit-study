@@ -1494,5 +1494,140 @@ window.SwitchStudy.Diagrams = {
       <path class="wr" d="M426,130 L484,130 L484,114"/>
       <text x="116" y="126" class="lbl-r">R̄ = (Q3·Q1)̄ → 1010(10)になった瞬間に全FFを0000へリセット</text>
     `);
+  },
+
+  bcdToGray4Xor() {
+    return this._svg(410, 195, `
+      <text x="14" y="32" class="lbl">D (MSB)</text>
+      <text x="14" y="76" class="lbl">C</text>
+      <text x="14" y="122" class="lbl">B</text>
+      <text x="14" y="168" class="lbl">A (LSB)</text>
+
+      <path class="wb" d="M74,28 L272,28"/>
+      <circle class="dot" cx="122" cy="28" r="3"/>
+      <path class="w" d="M122,28 L122,60 L176,60"/>
+
+      <path class="w" d="M74,72 L176,72"/>
+      <circle class="dot" cx="122" cy="72" r="3"/>
+      <path class="w" d="M122,72 L122,106 L176,106"/>
+
+      <path class="w" d="M74,118 L176,118"/>
+      <circle class="dot" cx="122" cy="118" r="3"/>
+      <path class="w" d="M122,118 L122,152 L176,152"/>
+
+      <path class="w" d="M74,164 L176,164"/>
+
+      ${this._xorGate(176, 52)}
+      ${this._xorGate(176, 98)}
+      ${this._xorGate(176, 144)}
+
+      <path class="wb" d="M212,68 L272,68"/>
+      <path class="wb" d="M212,114 L272,114"/>
+      <path class="wb" d="M212,160 L272,160"/>
+
+      <text x="280" y="32" class="lbl-b">G3 = D</text>
+      <text x="280" y="72" class="lbl-b">G2 = C ⊕ D</text>
+      <text x="280" y="118" class="lbl-b">G1 = B ⊕ C</text>
+      <text x="280" y="164" class="lbl-b">G0 = A ⊕ B</text>
+    `);
+  },
+
+  assignment71Timing() {
+    // 8 clock cycles (count 0..7 -> 0), step width = 46px starting at x=75
+    const x0 = 75;
+    const sw = 46;
+    const hw = 23;
+    // Cp: 8 pulses (low->high->low per cycle, negative edge at x0 + k*sw)
+    let cpD = `M${x0 - 20},42 L${x0},42`;
+    for (let k = 0; k < 8; k++) {
+      const cx = x0 + k * sw;
+      cpD += ` L${cx},22 L${cx + hw},22 L${cx + hw},42 L${cx + sw},42`;
+    }
+    // Count labels 0..6,0 at top
+    const counts = [0, 1, 2, 3, 4, 5, 6, 0].map((c, k) => {
+      const lx = x0 + k * sw + 8;
+      return `<text x="${lx}" y="14" class="${k === 7 ? 'lbl-r' : 'lbl-s'}">${c}</text>`;
+    }).join('');
+    // Vertical dashed guides at negative edges (k*sw + hw)
+    const guides = [0, 1, 2, 3, 4, 5, 6, 7].map((k) => {
+      const gx = x0 + k * sw + hw;
+      return `<line x1="${gx}" y1="18" x2="${gx}" y2="258" class="wd"/>`;
+    }).join('');
+
+    // Q0: 0,1,0,1,0,1,0 (stays 0 on 7th neg edge!)
+    // Neg edges are at x0 + k*sw + hw (k=0..7)
+    const e = (k) => x0 + k * sw + hw;
+    const q0D = `M${x0 - 20},84 L${e(0)},84 L${e(0)},64 L${e(1)},64 L${e(1)},84 L${e(2)},84 L${e(2)},64 L${e(3)},64 L${e(3)},84 L${e(4)},84 L${e(4)},64 L${e(5)},64 L${e(5)},84 L${x0 + 8 * sw},84`;
+    // Q1: 0,0,1,1,0,0,1,0 (changes at e(1), e(3), e(5), e(6)!)
+    const q1D = `M${x0 - 20},122 L${e(1)},122 L${e(1)},102 L${e(3)},102 L${e(3)},122 L${e(5)},122 L${e(5)},102 L${e(6)},102 L${e(6)},122 L${x0 + 8 * sw},122`;
+    // Q2: 0,0,0,0,1,1,1,0 (changes at e(3), e(6)!)
+    const q2D = `M${x0 - 20},160 L${e(3)},160 L${e(3)},140 L${e(6)},140 L${e(6)},160 L${x0 + 8 * sw},160`;
+    // J0 = (Q1·Q2)̄ : 1 everywhere except when Q1=1 & Q2=1 (between e(5) and e(6))
+    const j0D = `M${x0 - 20},182 L${e(5)},182 L${e(5)},202 L${e(6)},202 L${e(6)},182 L${x0 + 8 * sw},182`;
+    // Cp1 = Q0 + Q1·Q2·Cp : follows Q0, PLUS high pulse during Cp=1 when Q1=Q2=1 (at k=6: x0+6*sw .. e(6))
+    // Notice between e(5) and x0+6*sw, Q0=0 and Cp=0 -> Cp1=0; at x0+6*sw Cp goes 0->1 while Q1=Q2=1 -> Cp1 goes 1; at e(6) Cp goes 1->0 -> Cp1 goes 0 (falling edge triggers FF1!)
+    const cp1D = `M${x0 - 20},244 L${e(0)},244 L${e(0)},224 L${e(1)},224 L${e(1)},244 L${e(2)},244 L${e(2)},224 L${e(3)},224 L${e(3)},244 L${e(4)},244 L${e(4)},224 L${e(5)},224 L${e(5)},244 L${x0 + 6 * sw},244 L${x0 + 6 * sw},224 L${e(6)},224 L${e(6)},244 L${x0 + 8 * sw},244`;
+
+    return this._svg(500, 278, `
+      ${counts}
+      ${guides}
+      <text x="10" y="36" class="lbl">Cp</text>
+      <path class="w" d="${cpD}"/>
+
+      <text x="10" y="78" class="lbl-b">Q0</text>
+      <path class="wb" d="${q0D}"/>
+
+      <text x="10" y="116" class="lbl-b">Q1</text>
+      <path class="wb" d="${q1D}"/>
+
+      <text x="10" y="154" class="lbl-b">Q2</text>
+      <path class="wb" d="${q2D}"/>
+
+      <text x="10" y="196" class="lbl-r">J0</text>
+      <path class="wr" d="${j0D}"/>
+      <text x="${e(5) + 4}" y="214" class="lbl-r">0 (Q1=Q2=1)</text>
+
+      <text x="10" y="238" class="lbl-g">Cp1</text>
+      <path class="wg" d="${cp1D}"/>
+      <text x="${x0 + 6 * sw - 26}" y="264" class="lbl-g">Q1Q2Cp で立下り発生 → Q1,Q2を0にリセット</text>
+    `);
+  },
+
+  asyncMod5() {
+    const ffs = [0, 1, 2].map((i) => {
+      const x = 88 + i * 150;
+      return `
+        <rect class="box-b" x="${x}" y="34" width="84" height="74"/>
+        <text x="${x + 18}" y="58" class="lbl-b">FF${i} (JK)</text>
+        <text x="${x + 12}" y="76" class="lbl-s">J${i}=1, K${i}=1</text>
+        <text x="${x + 36}" y="102" class="lbl-r">R̄</text>
+        <circle class="gate" cx="${x - 4}" cy="71" r="4"/>
+        <circle class="gate" cx="${x + 42}" cy="112" r="4"/>
+        <path class="wb" d="M${x + 84},52 L${x + 112},52 L${x + 112},18"/>
+        <text x="${x + 104}" y="14" class="lbl-b">Q${i}</text>
+        ${i < 2 ? `<path class="w" d="M${x + 112},52 L${x + 112},71 L${x + 142},71"/>` : ''}
+      `;
+    }).join('');
+    return this._svg(560, 225, `
+      ${ffs}
+      <path class="wr" d="M22,71 L80,71"/>
+      <text x="8" y="65" class="lbl-r">Cp</text>
+
+      <!-- Tap Q0 (x=200) and Q2 (x=500) to 2-input NAND (detects Q2Q1Q0 = 101) -->
+      <circle class="dot" cx="200" cy="52" r="3"/>
+      <path class="wb" d="M200,52 L200,162 L275,162"/>
+      <circle class="dot" cx="500" cy="52" r="3"/>
+      <path class="wb" d="M500,52 L500,180 L275,180"/>
+
+      ${this._nandGate(275, 155)}
+      <text x="266" y="205" class="lbl-s">2入力NAND (Q2·Q0 = 101検出)</text>
+
+      <!-- Reset rail from NAND output to all 3 R̄ pins -->
+      <path class="wr" d="M317,171 L355,171 L355,132 L130,132"/>
+      <path class="wr" d="M130,132 L130,116"/>
+      <circle class="dot" cx="280" cy="132" r="3"/><path class="wr" d="M280,132 L280,116"/>
+      <path class="wr" d="M355,132 L430,132 L430,116"/>
+      <text x="142" y="128" class="lbl-r">R̄ = (Q2·Q0)̄ → 101(5)になった瞬間に全FFを000へリセット</text>
+    `);
   }
 };

@@ -28,6 +28,9 @@
     if (S.ExamFocus && S.ExamFocus.focuses) {
       S.ExamFocus.focuses.forEach((f) => ids.push('done-' + f.problem.id));
     }
+    if (S.Assignments) {
+      S.Assignments.forEach((a) => ids.push('done-' + a.id));
+    }
     return ids;
   }
 
@@ -80,6 +83,7 @@
         <p>教科書（3.5・4.3〜4.7・5.1・5.3〜5.4）・第1〜7回講義資料・演習課題・過去問（山田）を1つに統合。回路図・真理値表・論理式の対応と「なぜその回路が必要か」をスマホでもPCでも一気に確認できます。</p>
         <div class="hero-actions">
           <a href="#focus" class="btn btn-warn">★ 重大出題フォーカス総まとめ</a>
+          <a href="#assignments" class="btn btn-primary">演習課題 全12問（問題＋解答）</a>
           <a href="#basics" class="btn btn-ok">ゼロからの基本の解き方</a>
           <a href="#past-exam" class="btn btn-primary">過去問（山田）を解く</a>
           <a href="#textbook" class="btn">教科書の問題まとめ（${S.TextbookProblems.length}問）</a>
@@ -585,6 +589,91 @@
     bindRevealAndChecks(mainEl);
   }
 
+  /* ---------- Assignments View (#assignments) ---------- */
+  const asgState = { lec: 'all' };
+
+  function renderAssignments(mainEl) {
+    const all = S.Assignments || [];
+    const doneTotal = all.filter((a) => progress.checks['done-' + a.id]).length;
+    const filtered = all.filter((a) => {
+      if (asgState.lec === 'all') return true;
+      if (asgState.lec === 'todo') return !progress.checks['done-' + a.id];
+      return String(a.lecture) === asgState.lec;
+    });
+
+    const lecTabs = [1, 2, 3, 4, 5, 6, 7].map((n) => {
+      const cnt = all.filter((a) => a.lecture === n).length;
+      return `<button class="tab-btn ${asgState.lec === String(n) ? 'active' : ''}" data-asg-lec="${n}">第${n}回 (${cnt})</button>`;
+    }).join('');
+
+    const cardsHtml = filtered.length
+      ? filtered.map((a) => {
+          const done = !!progress.checks['done-' + a.id];
+          return `
+            <section class="exam-problem" id="${a.id}">
+              <div class="exam-problem-head">
+                <div>
+                  <span class="tag tag-warn">${a.num}</span>
+                  <span class="tag tag-blue">${a.lectureLabel}</span>
+                  <span class="tag">${a.source}</span>
+                  <a href="${a.unitLink}" class="tag">${a.unitLabel}</a>
+                </div>
+                <label style="display:inline-flex;align-items:center;gap:6px;font-size:13px;cursor:pointer;font-weight:700;color:${done ? 'var(--ok)' : 'var(--ink-muted)'};">
+                  <input type="checkbox" data-check-id="done-${a.id}" ${done ? 'checked' : ''} style="width:16px;height:16px;accent-color:var(--ok);">
+                  自力で解けた！
+                </label>
+              </div>
+              <h2 style="margin:6px 0 12px;font-size:17px;">${a.title}</h2>
+              <div class="exam-q-box">${a.question}</div>
+              <div class="reveal-controls">
+                <button class="btn btn-sm" data-toggle-panel="hint-${a.id}">ヒントを見る</button>
+                <button class="btn btn-sm btn-primary" data-toggle-panel="ans-${a.id}">解答・解説を表示</button>
+              </div>
+              <div id="hint-${a.id}" class="reveal-panel hint-panel">${a.hint}</div>
+              <div id="ans-${a.id}" class="reveal-panel ans-panel">${a.answer}</div>
+            </section>
+          `;
+        }).join('')
+      : '<div class="callout callout-ok"><div class="callout-title">すべての演習課題をクリアしました！</div>「すべて」タブで全12課題を復習できます。</div>';
+
+    mainEl.innerHTML = `
+      <div class="page-header">
+        <div class="page-meta">
+          <span class="tag tag-warn">第1回〜第7回 演習課題</span>
+          <span class="tag tag-ok">解けた ${doneTotal} / ${all.length} 問</span>
+        </div>
+        <h1>演習課題 全12問（問題集＋解答集）</h1>
+        <p>課題問題集・課題解答集（第1回〜第7回）のすべての課題を収録。加法標準形・結合表・主項表・真理値表・カルノー図・完全ゲート回路図・タイミングチャートまで自力で確認できます。</p>
+      </div>
+
+      <div class="tabs" style="margin-bottom:12px;">
+        <button class="tab-btn ${asgState.lec === 'all' ? 'active' : ''}" data-asg-lec="all">すべて (${all.length})</button>
+        ${lecTabs}
+        <button class="tab-btn ${asgState.lec === 'todo' ? 'active' : ''}" data-asg-lec="todo">未チェックのみ (${all.length - doneTotal})</button>
+      </div>
+
+      <div style="margin-bottom:16px;display:flex;gap:8px;flex-wrap:wrap;">
+        <button class="btn btn-sm" id="expand-all-ans">すべての解答を開く</button>
+        <button class="btn btn-sm" id="collapse-all-ans">すべての解答を閉じる</button>
+      </div>
+
+      ${cardsHtml}
+    `;
+
+    bindRevealAndChecks(mainEl);
+    mainEl.querySelectorAll('[data-asg-lec]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        asgState.lec = btn.dataset.asgLec;
+        renderAssignments(mainEl);
+      });
+    });
+    mainEl.querySelectorAll('[data-check-id]').forEach((cb) => {
+      cb.addEventListener('change', () => {
+        if (asgState.lec === 'todo') renderAssignments(mainEl);
+      });
+    });
+  }
+
   const openPanels = new Set();
 
   function bindRevealAndChecks(mainEl) {
@@ -765,6 +854,14 @@
         }
       });
     }
+    if (S.Assignments) {
+      S.Assignments.forEach((a) => {
+        const text = `${a.num} ${a.lectureLabel} ${a.title} ${strip(a.question)} ${strip(a.answer)}`;
+        if (text.toLowerCase().includes(q)) {
+          results.push({ href: '#assignments', tag: `課題 ${a.num}`, title: `${a.num}：${a.title}`, snippet: strip(a.question).slice(0, 120) + '…' });
+        }
+      });
+    }
     S.Flashcards.forEach((c) => {
       if (`${c.q} ${c.a} ${c.unit}`.toLowerCase().includes(q)) {
         results.push({ href: '#flashcards', tag: '暗記カード', title: c.q, snippet: c.a.slice(0, 110) + '…' });
@@ -835,6 +932,7 @@
 
     if (hash === 'home' || hash === '') renderHome(mainEl);
     else if (hash === 'focus') renderFocus(mainEl);
+    else if (hash === 'assignments') renderAssignments(mainEl);
     else if (hash === 'basics') renderBasicsPage(mainEl);
     else if (hash.startsWith('unit-')) renderUnit(mainEl, hash);
     else if (hash === 'past-exam') renderPastExam(mainEl);
