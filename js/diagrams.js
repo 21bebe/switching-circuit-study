@@ -1406,21 +1406,24 @@ window.SwitchStudy.Diagrams = {
   },
 
   jkToD() {
-    return this._svg(380, 130, `
+    return this._svg(390, 145, `
       <text x="16" y="44" class="lbl">D</text>
-      <path class="w" d="M34,40 L175,40"/>
+      <path class="w" d="M34,40 L180,40"/>
       <circle class="dot" cx="68" cy="40" r="3"/>
-      <path class="w" d="M68,40 L68,94 L95,94"/>
-      ${this._notGate(95, 84, 0.9)}
-      <path class="w" d="M120,93 L175,93"/>
+      <path class="w" d="M68,40 L68,108 L95,108"/>
+      ${this._notGate(95, 98, 0.9)}
+      <path class="w" d="M120,107 L180,107"/>
       <text x="132" y="34" class="lbl-s">J=D</text>
-      <text x="132" y="86" class="lbl-s">K=D̄</text>
-      <rect class="box-b" x="175" y="22" width="96" height="90"/>
-      <text x="200" y="72" class="lbl-b">JK-FF</text>
-      <text x="182" y="44" class="lbl-s">J</text>
-      <text x="182" y="96" class="lbl-s">K</text>
-      <path class="wb" d="M271,42 L328,42"/><text x="334" y="46" class="lbl-b">Q</text>
-      <path class="wb" d="M271,94 L328,94"/><text x="334" y="98" class="lbl-b">Q̄</text>
+      <text x="132" y="100" class="lbl-s">K=D̄</text>
+      <text x="10" y="78" class="lbl-r">Cp</text>
+      <path class="wr" d="M34,74 L180,74"/>
+      <rect class="box-b" x="180" y="22" width="96" height="104"/>
+      <text x="205" y="78" class="lbl-b">JK-FF</text>
+      <text x="187" y="44" class="lbl-s">J</text>
+      <text x="187" y="78" class="lbl-s">Cp</text>
+      <text x="187" y="110" class="lbl-s">K</text>
+      <path class="wb" d="M276,44 L334,44"/><text x="340" y="48" class="lbl-b">Q</text>
+      <path class="wb" d="M276,108 L334,108"/><text x="340" y="112" class="lbl-b">Q̄</text>
     `);
   },
 
@@ -1564,43 +1567,61 @@ window.SwitchStudy.Diagrams = {
   },
 
   assignment71Timing() {
-    // 8 clock cycles (count 0..7 -> 0), step width = 46px starting at x=75
-    const x0 = 75;
-    const sw = 46;
-    const hw = 23;
-    // Cp: 8 pulses (low->high->low per cycle, negative edge at x0 + k*sw)
-    let cpD = `M${x0 - 20},42 L${x0},42`;
+    // 8 clock pulses: neg edge k at e(k) = x0 + k*sw + hw (k=0..7)
+    // States between neg edges:
+    //   before e(0): 0 (000)
+    //   e(0)..e(1):  1 (001)
+    //   e(1)..e(2):  2 (010)
+    //   e(2)..e(3):  3 (011)
+    //   e(3)..e(4):  4 (100)
+    //   e(4)..e(5):  5 (101)
+    //   e(5)..e(6):  6 (110)  <- Q2=1, Q1=1 -> J0=0, Cp1 gets Cp pulse!
+    //   e(6)..e(7):  0 (000)  <- reset to 000!
+    //   after e(7):  1 (001)
+    const x0 = 80;
+    const sw = 48;
+    const hw = 24;
+    const e = (k) => x0 + k * sw + hw;
+    const endX = x0 + 8 * sw;
+
+    let cpD = `M${x0 - 24},42 L${x0},42`;
     for (let k = 0; k < 8; k++) {
       const cx = x0 + k * sw;
       cpD += ` L${cx},22 L${cx + hw},22 L${cx + hw},42 L${cx + sw},42`;
     }
-    // Count labels 0..6,0 at top
-    const counts = [0, 1, 2, 3, 4, 5, 6, 0].map((c, k) => {
-      const lx = x0 + k * sw + 8;
-      return `<text x="${lx}" y="14" class="${k === 7 ? 'lbl-r' : 'lbl-s'}">${c}</text>`;
-    }).join('');
-    // Vertical dashed guides at negative edges (k*sw + hw)
+
+    const stateLabels = [
+      ['0', x0 - 4, false],
+      ['1', e(0) + 18, false],
+      ['2', e(1) + 18, false],
+      ['3', e(2) + 18, false],
+      ['4', e(3) + 18, false],
+      ['5', e(4) + 18, false],
+      ['6', e(5) + 18, true],
+      ['0', e(6) + 18, true],
+      ['1', e(7) + 8, false]
+    ].map(([txt, lx, hi]) => `<text x="${lx}" y="14" class="${hi ? 'lbl-r' : 'lbl-s'}">${txt}</text>`).join('');
+
     const guides = [0, 1, 2, 3, 4, 5, 6, 7].map((k) => {
-      const gx = x0 + k * sw + hw;
-      return `<line x1="${gx}" y1="18" x2="${gx}" y2="258" class="wd"/>`;
+      const gx = e(k);
+      return `<line x1="${gx}" y1="18" x2="${gx}" y2="256" class="wd"/>`;
     }).join('');
 
-    // Q0: 0,1,0,1,0,1,0 (stays 0 on 7th neg edge!)
-    // Neg edges are at x0 + k*sw + hw (k=0..7)
-    const e = (k) => x0 + k * sw + hw;
-    const q0D = `M${x0 - 20},84 L${e(0)},84 L${e(0)},64 L${e(1)},64 L${e(1)},84 L${e(2)},84 L${e(2)},64 L${e(3)},64 L${e(3)},84 L${e(4)},84 L${e(4)},64 L${e(5)},64 L${e(5)},84 L${x0 + 8 * sw},84`;
-    // Q1: 0,0,1,1,0,0,1,0 (changes at e(1), e(3), e(5), e(6)!)
-    const q1D = `M${x0 - 20},122 L${e(1)},122 L${e(1)},102 L${e(3)},102 L${e(3)},122 L${e(5)},122 L${e(5)},102 L${e(6)},102 L${e(6)},122 L${x0 + 8 * sw},122`;
-    // Q2: 0,0,0,0,1,1,1,0 (changes at e(3), e(6)!)
-    const q2D = `M${x0 - 20},160 L${e(3)},160 L${e(3)},140 L${e(6)},140 L${e(6)},160 L${x0 + 8 * sw},160`;
-    // J0 = (Q1·Q2)̄ : 1 everywhere except when Q1=1 & Q2=1 (between e(5) and e(6))
-    const j0D = `M${x0 - 20},182 L${e(5)},182 L${e(5)},202 L${e(6)},202 L${e(6)},182 L${x0 + 8 * sw},182`;
-    // Cp1 = Q0 + Q1·Q2·Cp : follows Q0, PLUS high pulse during Cp=1 when Q1=Q2=1 (at k=6: x0+6*sw .. e(6))
-    // Notice between e(5) and x0+6*sw, Q0=0 and Cp=0 -> Cp1=0; at x0+6*sw Cp goes 0->1 while Q1=Q2=1 -> Cp1 goes 1; at e(6) Cp goes 1->0 -> Cp1 goes 0 (falling edge triggers FF1!)
-    const cp1D = `M${x0 - 20},244 L${e(0)},244 L${e(0)},224 L${e(1)},224 L${e(1)},244 L${e(2)},244 L${e(2)},224 L${e(3)},224 L${e(3)},244 L${e(4)},244 L${e(4)},224 L${e(5)},224 L${e(5)},244 L${x0 + 6 * sw},244 L${x0 + 6 * sw},224 L${e(6)},224 L${e(6)},244 L${x0 + 8 * sw},244`;
+    // Q0: 0 -> 1(e0) -> 0(e1) -> 1(e2) -> 0(e3) -> 1(e4) -> 0(e5) -> 0(e6: stays 0!) -> 1(e7)
+    const q0D = `M${x0 - 24},84 L${e(0)},84 L${e(0)},64 L${e(1)},64 L${e(1)},84 L${e(2)},84 L${e(2)},64 L${e(3)},64 L${e(3)},84 L${e(4)},84 L${e(4)},64 L${e(5)},64 L${e(5)},84 L${e(7)},84 L${e(7)},64 L${endX},64`;
+    // Q1: 0 -> 1(e1) -> 0(e3) -> 1(e5) -> 0(e6)
+    const q1D = `M${x0 - 24},122 L${e(1)},122 L${e(1)},102 L${e(3)},102 L${e(3)},122 L${e(5)},122 L${e(5)},102 L${e(6)},102 L${e(6)},122 L${endX},122`;
+    // Q2: 0 -> 1(e3) -> 0(e6)
+    const q2D = `M${x0 - 24},160 L${e(3)},160 L${e(3)},140 L${e(6)},140 L${e(6)},160 L${endX},160`;
+    // J0 = (Q1·Q2)̄ : 1 everywhere except state 6 (e5..e6) where Q1=1 & Q2=1
+    const j0D = `M${x0 - 24},182 L${e(5)},182 L${e(5)},202 L${e(6)},202 L${e(6)},182 L${endX},182`;
+    // Cp1 = Q0 + Q1·Q2·Cp : follows Q0, PLUS high pulse at k=6 (x0+6*sw .. e(6))
+    const cp1D = `M${x0 - 24},244 L${e(0)},244 L${e(0)},224 L${e(1)},224 L${e(1)},244 L${e(2)},244 L${e(2)},224 L${e(3)},224 L${e(3)},244 L${e(4)},244 L${e(4)},224 L${e(5)},224 L${e(5)},244 L${x0 + 6 * sw},244 L${x0 + 6 * sw},224 L${e(6)},224 L${e(6)},244 L${e(7)},244 L${e(7)},224 L${endX},224`;
 
-    return this._svg(500, 278, `
-      ${counts}
+    return this._svg(505, 282, `
+      <!-- Highlight state 6 region -->
+      <rect x="${e(5)}" y="18" width="${sw}" height="238" fill="#fffbeb" opacity="0.65"/>
+      ${stateLabels}
       ${guides}
       <text x="10" y="36" class="lbl">Cp</text>
       <path class="w" d="${cpD}"/>
@@ -1616,11 +1637,89 @@ window.SwitchStudy.Diagrams = {
 
       <text x="10" y="196" class="lbl-r">J0</text>
       <path class="wr" d="${j0D}"/>
-      <text x="${e(5) + 4}" y="214" class="lbl-r">0 (Q1=Q2=1)</text>
+      <text x="${e(5) - 6}" y="216" class="lbl-r">J0=0 (反転禁止)</text>
 
       <text x="10" y="238" class="lbl-g">Cp1</text>
       <path class="wg" d="${cp1D}"/>
-      <text x="${x0 + 6 * sw - 26}" y="264" class="lbl-g">Q1Q2Cp で立下り発生 → Q1,Q2を0にリセット</text>
+      <text x="${x0 + 5 * sw - 12}" y="270" class="lbl-g">Q1=Q2=1のときCpパルス付加 → 立下りでQ1,Q2を0に</text>
+    `);
+  },
+
+  assignment71Circuit() {
+    return this._svg(610, 245, `
+      <!-- FF0, FF1, FF2 (JK-FF negative edge) -->
+      <rect class="box-b" x="78" y="64" width="84" height="84"/>
+      <text x="104" y="102" class="lbl-b">FF0</text>
+      <text x="84" y="82" class="lbl-s">J0</text>
+      <text x="84" y="108" class="lbl-s">Cp0</text>
+      <text x="84" y="136" class="lbl-s">K0</text>
+      <text x="142" y="82" class="lbl-s">Q0</text>
+      <circle class="gate" cx="74" cy="104" r="3.5"/>
+
+      <rect class="box-b" x="292" y="64" width="84" height="84"/>
+      <text x="318" y="102" class="lbl-b">FF1</text>
+      <text x="298" y="82" class="lbl-s">J1</text>
+      <text x="298" y="108" class="lbl-s">Cp1</text>
+      <text x="298" y="136" class="lbl-s">K1</text>
+      <text x="356" y="82" class="lbl-s">Q1</text>
+      <circle class="gate" cx="288" cy="104" r="3.5"/>
+
+      <rect class="box-b" x="454" y="64" width="84" height="84"/>
+      <text x="480" y="102" class="lbl-b">FF2</text>
+      <text x="460" y="82" class="lbl-s">J2</text>
+      <text x="460" y="108" class="lbl-s">Cp2</text>
+      <text x="460" y="136" class="lbl-s">K2</text>
+      <text x="518" y="82" class="lbl-s">Q2</text>
+      <circle class="gate" cx="450" cy="104" r="3.5"/>
+
+      <!-- Constant 1 inputs -->
+      <text x="50" y="136" class="lbl-g">1</text><path class="wg" d="M60,132 L78,132"/>
+      <text x="264" y="82" class="lbl-g">1</text><path class="wg" d="M274,78 L292,78"/>
+      <text x="264" y="136" class="lbl-g">1</text><path class="wg" d="M274,132 L292,132"/>
+      <text x="426" y="82" class="lbl-g">1</text><path class="wg" d="M436,78 L454,78"/>
+      <text x="426" y="136" class="lbl-g">1</text><path class="wg" d="M436,132 L454,132"/>
+
+      <!-- Cp input & branch to AND(Q1·Q2·Cp) -->
+      <text x="8" y="108" class="lbl-r">Cp</text>
+      <path class="wr" d="M28,104 L70,104"/>
+      <circle class="dot" cx="42" cy="104" r="3"/>
+      <path class="wr" d="M42,104 L42,212 L182,212"/>
+
+      <!-- Q0 output & to OR(Cp1) -->
+      <path class="wb" d="M162,78 L206,78 L206,96 L236,96"/>
+      <circle class="dot" cx="186" cy="78" r="3"/>
+      <path class="wb" d="M186,78 L186,44"/><text x="178" y="38" class="lbl-b">Q0</text>
+
+      <!-- Q1 output -> FF2 Cp2 & feedback -->
+      <path class="wb" d="M376,78 L412,78 L412,104 L446,104"/>
+      <circle class="dot" cx="412" cy="78" r="3"/>
+      <path class="wb" d="M412,78 L412,30 L114,30"/>
+      <text x="416" y="42" class="lbl-b">Q1</text>
+      <circle class="dot" cx="412" cy="104" r="3"/>
+      <path class="wb" d="M412,104 L412,190 L182,190"/>
+
+      <!-- Q2 output & feedback -->
+      <path class="wb" d="M538,78 L580,78"/>
+      <text x="584" y="82" class="lbl-b">Q2</text>
+      <circle class="dot" cx="562" cy="78" r="3"/>
+      <path class="wb" d="M562,78 L562,16 L114,16"/>
+      <path class="wb" d="M562,78 L562,201 L182,201"/>
+
+      <!-- NAND for J0 = (Q1·Q2)̄ -->
+      <g transform="translate(114,10) scale(0.8) scale(-1,1) translate(-42,0)">
+        <path class="gate" d="M0,0 L18,0 A16,16 0 0,1 18,32 L0,32 Z"/>
+        <circle class="gate" cx="38" cy="16" r="4"/>
+      </g>
+      <path class="wr" d="M80,23 L52,23 L52,78 L78,78"/>
+      <text x="122" y="48" class="lbl-r">J0 = (Q1·Q2)̄</text>
+
+      <!-- 3-input AND (Q1·Q2·Cp) -> OR with Q0 -> Cp1 -->
+      ${this._andGate(182, 184, 0.9)}
+      <text x="166" y="230" class="lbl-s">Q1·Q2·Cp</text>
+      <path class="wg" d="M214,199 L224,199 L224,112 L236,112"/>
+      ${this._orGate(234, 90, 0.9)}
+      <path class="wg" d="M266,104 L284,104"/>
+      <text x="220" y="138" class="lbl-g">Cp1</text>
     `);
   },
 

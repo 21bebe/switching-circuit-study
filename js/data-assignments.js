@@ -93,12 +93,15 @@ window.SwitchStudy = window.SwitchStudy || {};
 
         <h4>(3) Z = ${ov('A')}B${ov('C')} + ${ov('A')}BCD + ${ov('A')}${ov('B')}D + B${ov('C')}D</h4>
         <div class="formula-block">
-          <strong>加法標準形（6個）：</strong><br>
-          Z = ${ov('A')}B${ov('C')}D + ${ov('A')}B${ov('C')}${ov('D')} + ${ov('A')}BCD + ${ov('A')}${ov('B')}CD + ${ov('A')}${ov('B')}${ov('C')}D + AB${ov('C')}D
+          <strong>Step 1（加法標準形・6個）：</strong><br>
+          Z = ${ov('A')}B${ov('C')}(D+${ov('D')}) + ${ov('A')}BCD + ${ov('A')}${ov('B')}(C+${ov('C')})D + (A+${ov('A')})B${ov('C')}D<br>
+          &nbsp;&nbsp;= ${ov('A')}B${ov('C')}D + ${ov('A')}B${ov('C')}${ov('D')} + ${ov('A')}BCD + ${ov('A')}${ov('B')}CD + ${ov('A')}${ov('B')}${ov('C')}D + AB${ov('C')}D + ${ov('A')}B${ov('C')}D<br>
+          重複する ${ov('A')}B${ov('C')}D を1つにまとめると：<br>
+          <strong>Z = ${ov('A')}${ov('B')}${ov('C')}D + ${ov('A')}B${ov('C')}${ov('D')} + ${ov('A')}${ov('B')}CD + ${ov('A')}B${ov('C')}D + ${ov('A')}BCD + AB${ov('C')}D</strong>
         </div>
         <div class="grid-2">
           <div class="table-wrap"><table class="logic-table">
-            <thead><tr><th>肯定数</th><th>最小項</th><th>二変数項</th><th>一変数項</th></tr></thead>
+            <thead><tr><th>肯定数</th><th>最小項（4変数）</th><th>三変数項（1回目結合）</th><th>二変数項（2回目結合）</th></tr></thead>
             <tbody>
               <tr><td>1</td><td class="mono-cell">${ov('A')}${ov('B')}${ov('C')}D ✓<br>${ov('A')}B${ov('C')}${ov('D')} ✓</td><td class="mono-cell">${ov('A')}${ov('B')}D ✓, ${ov('A')}${ov('C')}D ✓<br><span class="hi-1"><strong>${ov('A')}B${ov('C')}</strong></span>（主項）</td><td class="mono-cell hi-1"><strong>${ov('A')}D</strong>（主項）</td></tr>
               <tr><td>2</td><td class="mono-cell">${ov('A')}${ov('B')}CD ✓<br>${ov('A')}B${ov('C')}D ✓</td><td class="mono-cell">${ov('A')}CD ✓<br>${ov('A')}BD ✓, <span class="hi-1"><strong>B${ov('C')}D</strong></span>（主項）</td><td class="mono-cell">—</td></tr>
@@ -106,17 +109,18 @@ window.SwitchStudy = window.SwitchStudy || {};
             </tbody>
           </table></div>
           <div class="table-wrap"><table class="logic-table">
-            <thead><tr><th>最小項 ＼ 主項</th><th>${ov('A')}D ★</th><th>${ov('A')}B${ov('C')} ★</th><th>B${ov('C')}D ★</th></tr></thead>
+            <thead><tr><th>最小項 ＼ 主項</th><th>${ov('A')}D ★必須</th><th>${ov('A')}B${ov('C')} ★必須</th><th>B${ov('C')}D ★必須</th></tr></thead>
             <tbody>
-              <tr><td class="mono-cell">${ov('A')}${ov('B')}${ov('C')}D</td><td class="hi-ess">✓</td><td></td><td></td></tr>
-              <tr><td class="mono-cell">${ov('A')}B${ov('C')}${ov('D')}</td><td></td><td class="hi-ess">✓</td><td></td></tr>
-              <tr><td class="mono-cell">${ov('A')}${ov('B')}CD</td><td class="hi-ess">✓</td><td></td><td></td></tr>
+              <tr><td class="mono-cell">${ov('A')}${ov('B')}${ov('C')}D</td><td class="hi-ess">✓ (唯一)</td><td></td><td></td></tr>
+              <tr><td class="mono-cell">${ov('A')}B${ov('C')}${ov('D')}</td><td></td><td class="hi-ess">✓ (唯一)</td><td></td></tr>
+              <tr><td class="mono-cell">${ov('A')}${ov('B')}CD</td><td class="hi-ess">✓ (唯一)</td><td></td><td></td></tr>
               <tr><td class="mono-cell">${ov('A')}B${ov('C')}D</td><td>✓</td><td>✓</td><td>✓</td></tr>
-              <tr><td class="mono-cell">${ov('A')}BCD</td><td class="hi-ess">✓</td><td></td><td></td></tr>
-              <tr><td class="mono-cell">AB${ov('C')}D</td><td></td><td></td><td class="hi-ess">✓</td></tr>
+              <tr><td class="mono-cell">${ov('A')}BCD</td><td class="hi-ess">✓ (唯一)</td><td></td><td></td></tr>
+              <tr><td class="mono-cell">AB${ov('C')}D</td><td></td><td></td><td class="hi-ess">✓ (唯一)</td></tr>
             </tbody>
           </table></div>
         </div>
+        <p style="font-size:13.5px;color:var(--ink-secondary);">※ 3つの主項すべてが必須主項（✓が1つだけの行あり）なので、すべて残ります。</p>
         <div class="formula-block"><strong>(3) 解答： Z = ${ov('A')}D + ${ov('A')}B${ov('C')} + B${ov('C')}D</strong></div>
       `
     },
@@ -135,12 +139,13 @@ window.SwitchStudy = window.SwitchStudy || {};
       hint: `<p>元の最小項6個にドントケア項（<span class="formula">${ov('A')}BC${ov('D')}, ABC${ov('D')}, ABCD</span> の3個）を混ぜて結合表を作り、最後の最小項・主項表ではドントケア項を外して元の6行だけを覆います。</p>`,
       answer: `
         <div class="formula-block">
-          <strong>元の最小項（6個）：</strong> ${ov('A')}${ov('B')}${ov('C')}D, ${ov('A')}B${ov('C')}${ov('D')}, ${ov('A')}${ov('B')}CD, ${ov('A')}B${ov('C')}D, ${ov('A')}BCD, AB${ov('C')}D<br>
-          <strong>ドントケア項（×）：</strong> BC${ov('D')} → ABC${ov('D')}, ${ov('A')}BC${ov('D')} ／ ABC → ABCD, ABC${ov('D')}
+          <strong>Step 1（展開）：</strong><br>
+          元の最小項（6個）：${ov('A')}${ov('B')}${ov('C')}D, ${ov('A')}B${ov('C')}${ov('D')}, ${ov('A')}${ov('B')}CD, ${ov('A')}B${ov('C')}D, ${ov('A')}BCD, AB${ov('C')}D<br>
+          ドントケア項（×）：BC${ov('D')} → ABC${ov('D')}, ${ov('A')}BC${ov('D')} ／ ABC → ABCD, ABC${ov('D')}（重複を除くと <strong>${ov('A')}BC${ov('D')}, ABC${ov('D')}, ABCD</strong> の3個）
         </div>
         <div class="grid-2">
           <div class="table-wrap"><table class="logic-table">
-            <thead><tr><th>肯定数</th><th>最小項</th><th>二変数項</th><th>一変数項</th></tr></thead>
+            <thead><tr><th>肯定数</th><th>最小項（4変数・DC含む）</th><th>三変数項（1回目結合）</th><th>二変数項（2回目結合）</th></tr></thead>
             <tbody>
               <tr><td>1</td><td class="mono-cell">${ov('A')}${ov('B')}${ov('C')}D ✓<br>${ov('A')}B${ov('C')}${ov('D')} ✓</td><td class="mono-cell">${ov('A')}${ov('B')}D ✓, ${ov('A')}${ov('C')}D ✓<br>${ov('A')}B${ov('C')} ✓, ${ov('A')}B${ov('D')} ✓</td><td class="mono-cell hi-1"><strong>${ov('A')}D</strong>（主項）<br><strong>${ov('A')}B</strong>（主項）</td></tr>
               <tr><td>2</td><td class="mono-cell">${ov('A')}${ov('B')}CD ✓<br>${ov('A')}B${ov('C')}D ✓<br>${ov('A')}BC${ov('D')} × ✓</td><td class="mono-cell">${ov('A')}CD ✓<br>${ov('A')}BD ✓, B${ov('C')}D ✓<br>${ov('A')}BC ✓, BC${ov('D')} ✓</td><td class="mono-cell hi-1"><strong>BD</strong>（主項）<br><strong>BC</strong>（主項）</td></tr>
@@ -149,17 +154,18 @@ window.SwitchStudy = window.SwitchStudy || {};
             </tbody>
           </table></div>
           <div class="table-wrap"><table class="logic-table">
-            <thead><tr><th>最小項 ＼ 主項</th><th>${ov('A')}D ★</th><th>${ov('A')}B ★</th><th>BD ★</th><th>BC（不要）</th></tr></thead>
+            <thead><tr><th>元の最小項 ＼ 主項</th><th>${ov('A')}D ★必須</th><th>${ov('A')}B ★必須</th><th>BD ★必須</th><th>BC（不要）</th></tr></thead>
             <tbody>
-              <tr><td class="mono-cell">${ov('A')}${ov('B')}${ov('C')}D</td><td class="hi-ess">✓</td><td></td><td></td><td></td></tr>
-              <tr><td class="mono-cell">${ov('A')}B${ov('C')}${ov('D')}</td><td></td><td class="hi-ess">✓</td><td></td><td></td></tr>
-              <tr><td class="mono-cell">${ov('A')}${ov('B')}CD</td><td class="hi-ess">✓</td><td></td><td></td><td></td></tr>
+              <tr><td class="mono-cell">${ov('A')}${ov('B')}${ov('C')}D</td><td class="hi-ess">✓ (唯一)</td><td></td><td></td><td></td></tr>
+              <tr><td class="mono-cell">${ov('A')}B${ov('C')}${ov('D')}</td><td></td><td class="hi-ess">✓ (唯一)</td><td></td><td></td></tr>
+              <tr><td class="mono-cell">${ov('A')}${ov('B')}CD</td><td class="hi-ess">✓ (唯一)</td><td></td><td></td><td></td></tr>
               <tr><td class="mono-cell">${ov('A')}B${ov('C')}D</td><td>✓</td><td>✓</td><td>✓</td><td></td></tr>
               <tr><td class="mono-cell">${ov('A')}BCD</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td></tr>
-              <tr><td class="mono-cell">AB${ov('C')}D</td><td></td><td></td><td class="hi-ess">✓</td><td></td></tr>
+              <tr><td class="mono-cell">AB${ov('C')}D</td><td></td><td></td><td class="hi-ess">✓ (唯一)</td><td></td></tr>
             </tbody>
           </table></div>
         </div>
+        <p style="font-size:13.5px;color:var(--ink-secondary);">※ 必須主項 <strong>${ov('A')}D, ${ov('A')}B, BD</strong> の3つだけで元の最小項6行すべてが覆われるため、<strong>BC は冗長で除外</strong>します。</p>
         <div class="formula-block"><strong>解答： Z = ${ov('A')}D + ${ov('A')}B + BD</strong></div>
       `
     },
@@ -193,7 +199,13 @@ window.SwitchStudy = window.SwitchStudy || {};
             <tr><td>A<sub>2</sub> = B<sub>2</sub></td><td>A<sub>1</sub> = B<sub>1</sub></td><td>A<sub>0</sub> &lt; B<sub>0</sub></td><td>L</td><td>L</td><td class="hi-1">H</td></tr>
           </tbody>
         </table></div>
-        <h4>2. 論理関数</h4>
+        <h4>2. 各桁の1ビット比較器出力と論理関数の導出</h4>
+        <ul>
+          <li>A<sub>2</sub>, B<sub>2</sub> の比較：Z<sub>20</sub>(A<sub>2</sub>&gt;B<sub>2</sub>), Z<sub>21</sub>(A<sub>2</sub>=B<sub>2</sub>), Z<sub>22</sub>(A<sub>2</sub>&lt;B<sub>2</sub>)</li>
+          <li>A<sub>1</sub>, B<sub>1</sub> の比較：Z<sub>10</sub>(A<sub>1</sub>&gt;B<sub>1</sub>), Z<sub>11</sub>(A<sub>1</sub>=B<sub>1</sub>), Z<sub>12</sub>(A<sub>1</sub>&lt;B<sub>1</sub>)</li>
+          <li>A<sub>0</sub>, B<sub>0</sub> の比較：Z<sub>00</sub>(A<sub>0</sub>&gt;B<sub>0</sub>), Z<sub>01</sub>(A<sub>0</sub>=B<sub>0</sub>), Z<sub>02</sub>(A<sub>0</sub>&lt;B<sub>0</sub>)</li>
+        </ul>
+        <p style="font-size:13.5px;color:var(--ink-secondary);">「上位で大小が付けば確定、上位が等しい（Z<sub>21</sub>=1 / Z<sub>11</sub>=1）ときだけ下位の結果を AND で通す」ので：</p>
         <div class="formula-block">
           Z<sub>0</sub> = Z<sub>20</sub> + Z<sub>21</sub>Z<sub>10</sub> + Z<sub>21</sub>Z<sub>11</sub>Z<sub>00</sub><br>
           Z<sub>1</sub> = Z<sub>21</sub>Z<sub>11</sub>Z<sub>01</sub><br>
@@ -217,17 +229,48 @@ window.SwitchStudy = window.SwitchStudy || {};
       question: `<p>けた上げ先取り回路付き2ビット全加算器を設計せよ。</p>`,
       hint: `<p>1桁目（最下位ビット）の桁上げ <span class="formula">C<sub>0</sub></span> の式を、2桁目の桁上げ <span class="formula">C<sub>1</sub> = C<sub>0</sub>(A<sub>1</sub>⊕B<sub>1</sub>) + A<sub>1</sub>B<sub>1</sub></span> に代入・展開して、入力から直接 C<sub>1</sub> を求めます。</p>`,
       answer: `
-        <h4>1. 桁上げと各ビットの和の論理式</h4>
+        <h4>1. 1桁目（FA0）と2桁目（FA1）の真理値表（教科書 解表4.3・4.4）</h4>
+        <div class="grid-2">
+          <div class="table-wrap"><table class="logic-table">
+            <thead><tr><th>A<sub>0</sub></th><th>B<sub>0</sub></th><th>C<sup>-</sup></th><th class="col-sep">S<sub>0</sub></th><th>C<sub>0</sub></th></tr></thead>
+            <tbody>
+              <tr><td>0</td><td>0</td><td>0</td><td class="col-sep">0</td><td>0</td></tr>
+              <tr><td>0</td><td>0</td><td>1</td><td class="col-sep hi-1">1</td><td>0</td></tr>
+              <tr><td>0</td><td>1</td><td>0</td><td class="col-sep hi-1">1</td><td>0</td></tr>
+              <tr><td>0</td><td>1</td><td>1</td><td class="col-sep">0</td><td class="hi-1">1</td></tr>
+              <tr><td>1</td><td>0</td><td>0</td><td class="col-sep hi-1">1</td><td>0</td></tr>
+              <tr><td>1</td><td>0</td><td>1</td><td class="col-sep">0</td><td class="hi-1">1</td></tr>
+              <tr><td>1</td><td>1</td><td>0</td><td class="col-sep">0</td><td class="hi-1">1</td></tr>
+              <tr><td>1</td><td>1</td><td>1</td><td class="col-sep hi-1">1</td><td class="hi-1">1</td></tr>
+            </tbody>
+          </table></div>
+          <div class="table-wrap"><table class="logic-table">
+            <thead><tr><th>A<sub>1</sub></th><th>B<sub>1</sub></th><th>C<sub>0</sub></th><th class="col-sep">S<sub>1</sub></th><th>C<sub>1</sub></th></tr></thead>
+            <tbody>
+              <tr><td>0</td><td>0</td><td>0</td><td class="col-sep">0</td><td>0</td></tr>
+              <tr><td>0</td><td>0</td><td>1</td><td class="col-sep hi-1">1</td><td>0</td></tr>
+              <tr><td>0</td><td>1</td><td>0</td><td class="col-sep hi-1">1</td><td>0</td></tr>
+              <tr><td>0</td><td>1</td><td>1</td><td class="col-sep">0</td><td class="hi-1">1</td></tr>
+              <tr><td>1</td><td>0</td><td>0</td><td class="col-sep hi-1">1</td><td>0</td></tr>
+              <tr><td>1</td><td>0</td><td>1</td><td class="col-sep">0</td><td class="hi-1">1</td></tr>
+              <tr><td>1</td><td>1</td><td>0</td><td class="col-sep">0</td><td class="hi-1">1</td></tr>
+              <tr><td>1</td><td>1</td><td>1</td><td class="col-sep hi-1">1</td><td class="hi-1">1</td></tr>
+            </tbody>
+          </table></div>
+        </div>
+        <h4>2. 桁上げ先取り式と和の導出（途中式）</h4>
         <div class="formula-block">
-          <strong>1桁目（最下位ビット）の桁上げ：</strong> C<sub>0</sub> = C<sup>-</sup>(A<sub>0</sub> ⊕ B<sub>0</sub>) + A<sub>0</sub>B<sub>0</sub><br>
-          <strong>2桁目の桁上げ（先取り）：</strong><br>
+          <strong>1桁目の和・桁上げ：</strong><br>
+          S<sub>0</sub> = C<sup>-</sup>(${ov('A<sub>0</sub>')}${ov('B<sub>0</sub>')}+A<sub>0</sub>B<sub>0</sub>) + ${ov('C<sup>-</sup>')}(${ov('A<sub>0</sub>')}B<sub>0</sub>+A<sub>0</sub>${ov('B<sub>0</sub>')}) = <strong>C<sup>-</sup> ⊕ (A<sub>0</sub> ⊕ B<sub>0</sub>)</strong><br>
+          C<sub>0</sub> = C<sup>-</sup>(${ov('A<sub>0</sub>')}B<sub>0</sub>+A<sub>0</sub>${ov('B<sub>0</sub>')}) + A<sub>0</sub>B<sub>0</sub>(${ov('C<sup>-</sup>')}+C<sup>-</sup>) = <strong>C<sup>-</sup>(A<sub>0</sub> ⊕ B<sub>0</sub>) + A<sub>0</sub>B<sub>0</sub></strong><br><br>
+          <strong>2桁目の和・桁上げ（C<sub>0</sub> を代入して並列化）：</strong><br>
+          S<sub>1</sub> = <strong>C<sub>0</sub> ⊕ (A<sub>1</sub> ⊕ B<sub>1</sub>)</strong><br>
           C<sub>1</sub> = C<sub>0</sub>(A<sub>1</sub> ⊕ B<sub>1</sub>) + A<sub>1</sub>B<sub>1</sub><br>
           &nbsp;&nbsp;&nbsp;= { C<sup>-</sup>(A<sub>0</sub> ⊕ B<sub>0</sub>) + A<sub>0</sub>B<sub>0</sub> }(A<sub>1</sub> ⊕ B<sub>1</sub>) + A<sub>1</sub>B<sub>1</sub><br>
-          &nbsp;&nbsp;&nbsp;= <strong>C<sup>-</sup>(A<sub>0</sub> ⊕ B<sub>0</sub>)(A<sub>1</sub> ⊕ B<sub>1</sub>) + A<sub>0</sub>B<sub>0</sub>(A<sub>1</sub> ⊕ B<sub>1</sub>) + A<sub>1</sub>B<sub>1</sub></strong><br><br>
-          <strong>各ビットの和：</strong> S<sub>0</sub> = C<sup>-</sup> ⊕ (A<sub>0</sub> ⊕ B<sub>0</sub>),　S<sub>1</sub> = C<sub>0</sub> ⊕ (A<sub>1</sub> ⊕ B<sub>1</sub>)
+          &nbsp;&nbsp;&nbsp;= <strong>C<sup>-</sup>(A<sub>0</sub> ⊕ B<sub>0</sub>)(A<sub>1</sub> ⊕ B<sub>1</sub>) + A<sub>0</sub>B<sub>0</sub>(A<sub>1</sub> ⊕ B<sub>1</sub>) + A<sub>1</sub>B<sub>1</sub></strong>
         </div>
-        <h4>2. 回路図</h4>
-        <div class="diagram-box">${D.cla2bit()}<div class="diagram-caption">けた上げ先取り回路付き2ビット全加算器のゲート回路図</div></div>
+        <h4>3. 回路図</h4>
+        <div class="diagram-box">${D.cla2bit()}<div class="diagram-caption">けた上げ先取り回路付き2ビット全加算器の完全ゲート回路図</div></div>
       `
     },
 
@@ -298,7 +341,45 @@ window.SwitchStudy = window.SwitchStudy || {};
             <tr><td>1</td><td>1</td><td>×</td><td>×</td><td class="col-sep hi-x">×</td><td class="hi-x">×</td><td class="hi-x">×</td><td class="hi-x">×</td></tr>
           </tbody>
         </table></div>
-        <h4>2. カルノー図から求めた論理関数</h4>
+        <h4>2. G<sub>3</sub>〜G<sub>0</sub> のカルノー図（10〜15の6マスが ×）と論理関数</h4>
+        <div class="grid-2">
+          <div class="table-wrap"><table class="logic-table">
+            <thead><tr><th colspan="5">G<sub>3</sub>（= D）</th></tr><tr><th>DC＼BA</th><th>00</th><th>01</th><th>11</th><th>10</th></tr></thead>
+            <tbody>
+              <tr><td><strong>00</strong></td><td>0</td><td>0</td><td>0</td><td>0</td></tr>
+              <tr><td><strong>01</strong></td><td>0</td><td>0</td><td>0</td><td>0</td></tr>
+              <tr><td><strong>11</strong></td><td class="hi-x">×</td><td class="hi-x">×</td><td class="hi-x">×</td><td class="hi-x">×</td></tr>
+              <tr><td><strong>10</strong></td><td class="hi-1">1</td><td class="hi-1">1</td><td class="hi-x">×</td><td class="hi-x">×</td></tr>
+            </tbody>
+          </table></div>
+          <div class="table-wrap"><table class="logic-table">
+            <thead><tr><th colspan="5">G<sub>2</sub>（= ${ov('C')}D + C${ov('D')} = C ⊕ D）</th></tr><tr><th>DC＼BA</th><th>00</th><th>01</th><th>11</th><th>10</th></tr></thead>
+            <tbody>
+              <tr><td><strong>00</strong></td><td>0</td><td>0</td><td>0</td><td>0</td></tr>
+              <tr><td><strong>01</strong></td><td class="hi-1">1</td><td class="hi-1">1</td><td class="hi-1">1</td><td class="hi-1">1</td></tr>
+              <tr><td><strong>11</strong></td><td class="hi-x">×</td><td class="hi-x">×</td><td class="hi-x">×</td><td class="hi-x">×</td></tr>
+              <tr><td><strong>10</strong></td><td class="hi-1">1</td><td class="hi-1">1</td><td class="hi-x">×</td><td class="hi-x">×</td></tr>
+            </tbody>
+          </table></div>
+          <div class="table-wrap"><table class="logic-table">
+            <thead><tr><th colspan="5">G<sub>1</sub>（= ${ov('B')}C + B${ov('C')} = B ⊕ C）</th></tr><tr><th>DC＼BA</th><th>00</th><th>01</th><th>11</th><th>10</th></tr></thead>
+            <tbody>
+              <tr><td><strong>00</strong></td><td>0</td><td>0</td><td class="hi-1">1</td><td class="hi-1">1</td></tr>
+              <tr><td><strong>01</strong></td><td class="hi-1">1</td><td class="hi-1">1</td><td>0</td><td>0</td></tr>
+              <tr><td><strong>11</strong></td><td class="hi-x">×</td><td class="hi-x">×</td><td class="hi-x">×</td><td class="hi-x">×</td></tr>
+              <tr><td><strong>10</strong></td><td>0</td><td>0</td><td class="hi-x">×</td><td class="hi-x">×</td></tr>
+            </tbody>
+          </table></div>
+          <div class="table-wrap"><table class="logic-table">
+            <thead><tr><th colspan="5">G<sub>0</sub>（= ${ov('A')}B + A${ov('B')} = A ⊕ B）</th></tr><tr><th>DC＼BA</th><th>00</th><th>01</th><th>11</th><th>10</th></tr></thead>
+            <tbody>
+              <tr><td><strong>00</strong></td><td>0</td><td class="hi-1">1</td><td>0</td><td class="hi-1">1</td></tr>
+              <tr><td><strong>01</strong></td><td>0</td><td class="hi-1">1</td><td>0</td><td class="hi-1">1</td></tr>
+              <tr><td><strong>11</strong></td><td class="hi-x">×</td><td class="hi-x">×</td><td class="hi-x">×</td><td class="hi-x">×</td></tr>
+              <tr><td><strong>10</strong></td><td>0</td><td class="hi-1">1</td><td class="hi-x">×</td><td class="hi-x">×</td></tr>
+            </tbody>
+          </table></div>
+        </div>
         <div class="formula-block">
           G<sub>3</sub> = D<br>
           G<sub>2</sub> = ${ov('C')}D + C${ov('D')} = C ⊕ D<br>
@@ -349,7 +430,12 @@ window.SwitchStudy = window.SwitchStudy || {};
             </tbody>
           </table></div>
         </div>
-        <h4>2. 回路図</h4>
+        <h4>2. 論理式での確認（なぜ 1段目=S<sub>0</sub>, 2段目=S<sub>1</sub> か）</h4>
+        <div class="formula-block">
+          1段目： Z<sub>0</sub> = ${ov('S<sub>0</sub>')}A + S<sub>0</sub>B,　Z<sub>1</sub> = ${ov('S<sub>0</sub>')}C + S<sub>0</sub>D<br>
+          2段目： Z = ${ov('S<sub>1</sub>')}Z<sub>0</sub> + S<sub>1</sub>Z<sub>1</sub> = ${ov('S<sub>1</sub>')}${ov('S<sub>0</sub>')}A + ${ov('S<sub>1</sub>')}S<sub>0</sub>B + S<sub>1</sub>${ov('S<sub>0</sub>')}C + S<sub>1</sub>S<sub>0</sub>D
+        </div>
+        <h4>3. 回路図</h4>
         <div class="diagram-box">${D.mux4From2()}<div class="diagram-caption">1ビット2ch MUX×3 による 1ビット4ch MUX</div></div>
       `
     },
@@ -497,12 +583,15 @@ window.SwitchStudy = window.SwitchStudy || {};
       question: `<p>非同期式7進カウンタ（<span class="formula">J<sub>0</sub> = ${ov('Q<sub>1</sub>Q<sub>2</sub>')}</span>、<span class="formula">Cp<sub>1</sub> = Q<sub>0</sub> + Q<sub>1</sub>Q<sub>2</sub>Cp</span>）のタイミングチャートに <strong>J<sub>0</sub></strong> と <strong>Cp<sub>1</sub></strong> を書き加えなさい。</p>`,
       hint: `<p>カウント 6（Q<sub>2</sub>=1, Q<sub>1</sub>=1, Q<sub>0</sub>=0）の期間だけ <span class="formula">J<sub>0</sub> = 0</span> になり、7発目の Cp 立下りで Q<sub>0</sub> が反転しません。同時にカウント 6 で Cp が立ち上がり→立ち下がるとき、<span class="formula">Cp<sub>1</sub></span> にパルスが現れて Q<sub>1</sub>, Q<sub>2</sub> が 1→0 にリセットされます。</p>`,
       answer: `
-        <h4>作図のポイント</h4>
+        <h4>1. 非同期式7進カウンタの回路図と状態遷移（講義資料 3/4・4/4）</h4>
+        <div class="diagram-box">${D.assignment71Circuit()}<div class="diagram-caption">非同期式7進カウンタの完全回路図（J₀ = (Q₁Q₂)̄, Cp₁ = Q₀ + Q₁Q₂Cp）</div></div>
+        <h4>2. 作図のポイント（カウント6 → 0 のリセット動作）</h4>
         <ul>
-          <li><strong>J<sub>0</sub>（赤線）</strong>：<span class="formula">J<sub>0</sub> = ${ov('Q<sub>1</sub>Q<sub>2</sub>')}</span> なので、普段は <strong>1</strong>、カウント6（Q<sub>1</sub>=1 かつ Q<sub>2</sub>=1）の区間だけ <strong>0</strong> になる（そのため次のCp立下りで J<sub>0</sub>=0, K<sub>0</sub>=1 となり Q<sub>0</sub>=0 が保持される）。</li>
-          <li><strong>Cp<sub>1</sub>（緑線）</strong>：<span class="formula">Cp<sub>1</sub> = Q<sub>0</sub> + Q<sub>1</sub>Q<sub>2</sub>Cp</span> なので、普段は <strong>Q<sub>0</sub> と同じ波形</strong>だが、Q<sub>1</sub>=Q<sub>2</sub>=1 の区間だけ <strong>Cp と同じパルス</strong>が加わり、その立下りで FF1（続いて FF2）が反転して <strong>000</strong> に戻る。</li>
+          <li><strong>J<sub>0</sub>（赤線）</strong>：<span class="formula">J<sub>0</sub> = ${ov('Q<sub>1</sub>Q<sub>2</sub>')}</span> なので、普段（0〜5）は <strong>1</strong>（トグル動作）、カウント 6（Q<sub>2</sub>=1, Q<sub>1</sub>=1, Q<sub>0</sub>=0）の区間だけ <strong>0</strong> になる。そのため次の Cp 立下りで J<sub>0</sub>=0, K<sub>0</sub>=1（リセット動作）となり <strong>Q<sub>0</sub> は 0 のまま反転しない</strong>。</li>
+          <li><strong>Cp<sub>1</sub>（緑線）</strong>：<span class="formula">Cp<sub>1</sub> = Q<sub>0</sub> + Q<sub>1</sub>Q<sub>2</sub>Cp</span> なので、普段は <strong>Q<sub>0</sub> と同じ波形</strong>だが、カウント 6（Q<sub>1</sub>=Q<sub>2</sub>=1）の区間だけ <strong>Cp と同じパルスが1発追加</strong>される。その立下りで FF1（Q<sub>1</sub>: 1→0）が反転し、Q<sub>1</sub> の立下りを受けて FF2（Q<sub>2</sub>: 1→0）も反転するため、<strong>110(6) → 000(0)</strong> へ戻る！</li>
         </ul>
-        <div class="diagram-box">${D.assignment71Timing()}<div class="diagram-caption">非同期式7進カウンタのタイミングチャート（J₀ と Cp₁ を記入済）</div></div>
+        <h4>3. タイミングチャート（J<sub>0</sub> と Cp<sub>1</sub> を記入済）</h4>
+        <div class="diagram-box">${D.assignment71Timing()}<div class="diagram-caption">非同期式7進カウンタのタイミングチャート（カウント0〜6→0→1、J₀ と Cp₁ を記入済）</div></div>
       `
     },
     {
@@ -517,9 +606,19 @@ window.SwitchStudy = window.SwitchStudy || {};
       question: `<p>非同期式 5 進カウンタを JK-FF で設計せよ。</p>`,
       hint: `<p>5進（0〜4：000〜100）には <span class="formula">2<sup>2</sup> &lt; 5 ≦ 2<sup>3</sup></span> より <strong>JK-FF が 3 個</strong>必要です。5（101 = Q<sub>2</sub>Q<sub>1</sub>Q<sub>0</sub>）を検出して非同期リセット ${ov('R')} を掛ける設計（または J=K 制御）を行います。</p>`,
       answer: `
-        <h4>1. 必要なFF数と状態遷移</h4>
-        <p><span class="formula">2<sup>2</sup> = 4 &lt; 5 ≦ 8 = 2<sup>3</sup></span> より、負エッジトリガ型 JK-FF（<span class="formula">J<sub>i</sub>=K<sub>i</sub>=1</span> でT動作、非同期リセット ${ov('R')} 付き）を <strong>3個</strong> 用いる。</p>
-        <p>000(0) → 001(1) → 010(2) → 011(3) → 100(4) と進み、次のクロックで <strong>101(5)</strong> になった瞬間に全FFを <strong>000(0)</strong> へリセットする。</p>
+        <h4>1. 必要なFF数と状態遷移表</h4>
+        <p><span class="formula">2<sup>2</sup> = 4 &lt; 5 ≦ 8 = 2<sup>3</sup></span> より、負エッジトリガ型 JK-FF（<span class="formula">J<sub>i</sub>=K<sub>i</sub>=1</span> でトグル動作、非同期リセット ${ov('R')} 付き）を <strong>3個</strong> 用いる。</p>
+        <div class="table-wrap"><table class="logic-table">
+          <thead><tr><th>カウント</th><th>Q<sub>2</sub></th><th>Q<sub>1</sub></th><th>Q<sub>0</sub></th><th class="col-sep">${ov('R')} = ${ov('Q<sub>2</sub>·Q<sub>0</sub>')}</th><th>動作</th></tr></thead>
+          <tbody>
+            <tr><td>0</td><td>0</td><td>0</td><td>0</td><td class="col-sep">1</td><td>通常カウント</td></tr>
+            <tr><td>1</td><td>0</td><td>0</td><td>1</td><td class="col-sep">1</td><td>通常カウント</td></tr>
+            <tr><td>2</td><td>0</td><td>1</td><td>0</td><td class="col-sep">1</td><td>通常カウント</td></tr>
+            <tr><td>3</td><td>0</td><td>1</td><td>1</td><td class="col-sep">1</td><td>通常カウント</td></tr>
+            <tr><td>4</td><td>1</td><td>0</td><td>0</td><td class="col-sep">1</td><td>通常カウント</td></tr>
+            <tr><td><strong>5 (瞬間)</strong></td><td class="hi-1"><strong>1</strong></td><td>0</td><td class="hi-1"><strong>1</strong></td><td class="col-sep hi-1"><strong>0</strong></td><td><strong>即座に全FFを 000 へリセット！</strong></td></tr>
+          </tbody>
+        </table></div>
         <h4>2. リセット論理と回路図</h4>
         <div class="formula-block">
           0〜4 の間で Q<sub>2</sub> と Q<sub>0</sub> が同時に 1 になることはないため、最小限の検出論理は：<br>
