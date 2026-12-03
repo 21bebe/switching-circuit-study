@@ -660,8 +660,27 @@ window.SwitchStudy = window.SwitchStudy || {};
           `,
           hint: `<p>(1) 8行の表で Q=0, Q<sup>+</sup>=1（g<sub>2</sub>=1, Q=0）のときだけ S=1。Q=1, Q<sup>+</sup>=0（g<sub>1</sub>=0, Q=1）のときだけ R=1。(2) 係数比較で <span class="formula">g<sub>1</sub>=${ov('K')}, g<sub>2</sub>=J</span>。</p>`,
           answer: `
-            <p><strong>1. SR-FFの入力方程式：</strong></p>
-            <p>応用方程式 <span class="formula">Q<sup>+</sup> = g<sub>1</sub>Q + g<sub>2</sub>${ov('Q')}</span> の真理値表に SR-FF の励起表を当てはめ、カルノー図で × を活用すると：</p>
+            <p><strong>1. SR-FFの入力方程式（関係表＋カルノー図）：</strong></p>
+            <div class="grid-2">
+              <div class="table-wrap"><table class="logic-table">
+                <thead><tr><th colspan="3">S のカルノー図</th></tr><tr><th>g<sub>1</sub>g<sub>2</sub> ＼ Q</th><th>0</th><th>1</th></tr></thead>
+                <tbody>
+                  <tr><td><strong>00</strong></td><td>0</td><td>0</td></tr>
+                  <tr><td><strong>01</strong></td><td class="hi-1">1</td><td>0</td></tr>
+                  <tr><td><strong>11</strong></td><td class="hi-1">1</td><td class="hi-x">×</td></tr>
+                  <tr><td><strong>10</strong></td><td>0</td><td class="hi-x">×</td></tr>
+                </tbody>
+              </table></div>
+              <div class="table-wrap"><table class="logic-table">
+                <thead><tr><th colspan="3">R のカルノー図</th></tr><tr><th>g<sub>1</sub>g<sub>2</sub> ＼ Q</th><th>0</th><th>1</th></tr></thead>
+                <tbody>
+                  <tr><td><strong>00</strong></td><td class="hi-x">×</td><td class="hi-1">1</td></tr>
+                  <tr><td><strong>01</strong></td><td>0</td><td class="hi-1">1</td></tr>
+                  <tr><td><strong>11</strong></td><td>0</td><td>0</td></tr>
+                  <tr><td><strong>10</strong></td><td class="hi-x">×</td><td>0</td></tr>
+                </tbody>
+              </table></div>
+            </div>
             <div class="formula-block"><strong>S = g<sub>2</sub>${ov('Q')},　　R = ${ov('g<sub>1</sub>')}Q</strong></div>
             <p><strong>2. SR-FF による JK-FF の設計（教科書 例題5.7）：</strong></p>
             <p>JK-FF の特性方程式 <span class="formula">Q<sup>+</sup> = ${ov('K')}Q + J${ov('Q')}</span> と比較して <span class="formula">g<sub>1</sub> = ${ov('K')}, g<sub>2</sub> = J</span>。代入すると：</p>

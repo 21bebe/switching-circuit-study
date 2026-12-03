@@ -284,7 +284,25 @@ window.SwitchStudy = window.SwitchStudy || {};
       unitLink: '#unit-3',
       unitLabel: '4.6 デコーダ',
       title: 'BCD-10進デコーダの加法標準形とカルノー図簡単化（例題 4.12）',
-      question: `<p>例題 4.12 の BCD-10進デコーダの論理関数を加法標準形で表しなさい。また、カルノー図を用いて簡単化しなさい。</p>`,
+      question: `
+        <p>例題 4.12 の BCD-10進デコーダの論理関数を加法標準形で表しなさい。また、カルノー図を用いて簡単化しなさい。</p>
+        <p style="font-size:13px;font-weight:700;color:var(--accent);margin:8px 0 4px;">【問題に与えられた真理値表（表 4.8：BCD-10進デコーダ）】</p>
+        <div class="table-wrap"><table class="logic-table">
+          <thead><tr><th>D</th><th>C</th><th>B</th><th>A</th><th class="col-sep">Z</th></tr></thead>
+          <tbody>
+            <tr><td>0</td><td>0</td><td>0</td><td>0</td><td class="col-sep">Z<sub>0</sub></td></tr>
+            <tr><td>0</td><td>0</td><td>0</td><td>1</td><td class="col-sep">Z<sub>1</sub></td></tr>
+            <tr><td>0</td><td>0</td><td>1</td><td>0</td><td class="col-sep">Z<sub>2</sub></td></tr>
+            <tr><td>0</td><td>0</td><td>1</td><td>1</td><td class="col-sep">Z<sub>3</sub></td></tr>
+            <tr><td>0</td><td>1</td><td>0</td><td>0</td><td class="col-sep">Z<sub>4</sub></td></tr>
+            <tr><td>0</td><td>1</td><td>0</td><td>1</td><td class="col-sep">Z<sub>5</sub></td></tr>
+            <tr><td>0</td><td>1</td><td>1</td><td>0</td><td class="col-sep">Z<sub>6</sub></td></tr>
+            <tr><td>0</td><td>1</td><td>1</td><td>1</td><td class="col-sep">Z<sub>7</sub></td></tr>
+            <tr><td>1</td><td>0</td><td>0</td><td>0</td><td class="col-sep">Z<sub>8</sub></td></tr>
+            <tr><td>1</td><td>0</td><td>0</td><td>1</td><td class="col-sep">Z<sub>9</sub></td></tr>
+          </tbody>
+        </table></div>
+      `,
       hint: `<p>入力 (D,C,B,A) の 0000〜1001（0〜9）が各出力 Z<sub>0</sub>〜Z<sub>9</sub> に対応し、1010〜1111（10〜15）はドントケア（×）としてカルノー図で大きく囲めます。</p>`,
       answer: `
         <h4>1. 加法標準形（真理値表より）</h4>
@@ -580,7 +598,23 @@ window.SwitchStudy = window.SwitchStudy || {};
       unitLink: '#unit-6',
       unitLabel: '第7回 非同期式カウンタ',
       title: '非同期式7進カウンタのタイミングチャート（J₀ と Cp₁ の作図）',
-      question: `<p>非同期式7進カウンタ（<span class="formula">J<sub>0</sub> = ${ov('Q<sub>1</sub>Q<sub>2</sub>')}</span>、<span class="formula">Cp<sub>1</sub> = Q<sub>0</sub> + Q<sub>1</sub>Q<sub>2</sub>Cp</span>）のタイミングチャートに <strong>J<sub>0</sub></strong> と <strong>Cp<sub>1</sub></strong> を書き加えなさい。</p>`,
+      question: `
+        <p>非同期式7進カウンタ（<span class="formula">J<sub>0</sub> = ${ov('Q<sub>1</sub>Q<sub>2</sub>')}</span>、<span class="formula">Cp<sub>1</sub> = Q<sub>0</sub> + Q<sub>1</sub>Q<sub>2</sub>Cp</span>）のタイミングチャートに <strong>J<sub>0</sub></strong> と <strong>Cp<sub>1</sub></strong> を書き加えなさい。</p>
+        <p style="font-size:13px;font-weight:700;color:var(--accent);margin:8px 0 4px;">【問題に与えられた状態遷移表（カウント 0〜6 → 7で 000 へ戻る）】</p>
+        <div class="table-wrap"><table class="logic-table">
+          <thead><tr><th>カウント</th><th>Q<sub>2</sub><sup>+</sup></th><th>Q<sub>1</sub><sup>+</sup></th><th>Q<sub>0</sub><sup>+</sup></th><th>備考</th></tr></thead>
+          <tbody>
+            <tr><td>0</td><td>0</td><td>0</td><td>0</td><td></td></tr>
+            <tr><td>1</td><td>0</td><td>0</td><td>1</td><td></td></tr>
+            <tr><td>2</td><td>0</td><td>1</td><td>0</td><td></td></tr>
+            <tr><td>3</td><td>0</td><td>1</td><td>1</td><td></td></tr>
+            <tr><td>4</td><td>1</td><td>0</td><td>0</td><td></td></tr>
+            <tr><td>5</td><td>1</td><td>0</td><td>1</td><td></td></tr>
+            <tr><td><strong>6</strong></td><td class="hi-1"><strong>1</strong></td><td class="hi-1"><strong>1</strong></td><td>0</td><td>Q<sub>2</sub>=1 かつ Q<sub>1</sub>=1</td></tr>
+            <tr><td><strong>7 (→0)</strong></td><td>1→0</td><td>1→0</td><td>0保持</td><td>J<sub>0</sub>=0 で Q<sub>0</sub> 反転禁止、Cp<sub>1</sub> に Cp 追加</td></tr>
+          </tbody>
+        </table></div>
+      `,
       hint: `<p>カウント 6（Q<sub>2</sub>=1, Q<sub>1</sub>=1, Q<sub>0</sub>=0）の期間だけ <span class="formula">J<sub>0</sub> = 0</span> になり、7発目の Cp 立下りで Q<sub>0</sub> が反転しません。同時にカウント 6 で Cp が立ち上がり→立ち下がるとき、<span class="formula">Cp<sub>1</sub></span> にパルスが現れて Q<sub>1</sub>, Q<sub>2</sub> が 1→0 にリセットされます。</p>`,
       answer: `
         <h4>1. 非同期式7進カウンタの回路図と状態遷移（講義資料 3/4・4/4）</h4>

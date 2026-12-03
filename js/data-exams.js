@@ -76,6 +76,7 @@ window.SwitchStudy.PastExam = {
       unitLabel: '4.5 比較器',
       question: `
         <p>1ビット比較器を用いて、2ビット比較器を設計することを考える。2ビットデータを <span class="formula">A = (A<sub>1</sub>A<sub>0</sub>)<sub>2</sub>, B = (B<sub>1</sub>B<sub>0</sub>)<sub>2</sub></span> とし、出力は <span class="formula">A&gt;B</span> のとき Z<sub>0</sub>=1、<span class="formula">A=B</span> のとき Z<sub>1</sub>=1、<span class="formula">A&lt;B</span> のとき Z<sub>2</sub>=1 とする。上位1ビット比較器の出力を Z<sub>10</sub>(A<sub>1</sub>&gt;B<sub>1</sub>), Z<sub>11</sub>(A<sub>1</sub>=B<sub>1</sub>), Z<sub>12</sub>(A<sub>1</sub>&lt;B<sub>1</sub>)、下位を Z<sub>00</sub>, Z<sub>01</sub>, Z<sub>02</sub> とする。</p>
+        <p style="font-size:13px;font-weight:700;color:var(--accent);margin:8px 0 4px;">【問題用紙に与えられた Function Table（空欄に H または L を記入）】</p>
         <div class="table-wrap"><table class="logic-table">
           <thead><tr><th>A<sub>1</sub>, B<sub>1</sub></th><th>A<sub>0</sub>, B<sub>0</sub></th><th>Z<sub>0</sub> (A&gt;B)</th><th>Z<sub>1</sub> (A=B)</th><th>Z<sub>2</sub> (A&lt;B)</th></tr></thead>
           <tbody>
@@ -158,6 +159,7 @@ window.SwitchStudy.PastExam = {
       unitLabel: '4.6 符号変換',
       question: `
         <p>3ビットの2進-グレイ符号変換回路を設計する（入力 C, B, A → 出力 G<sub>2</sub>, G<sub>1</sub>, G<sub>0</sub>）。</p>
+        <p style="font-size:13px;font-weight:700;color:var(--accent);margin:8px 0 4px;">【問題用紙に与えられた真理値表】</p>
         <div class="table-wrap"><table class="logic-table">
           <thead><tr><th>10進</th><th>C</th><th>B</th><th>A</th><th class="col-sep">G<sub>2</sub></th><th>G<sub>1</sub></th><th>G<sub>0</sub></th></tr></thead>
           <tbody>
@@ -187,11 +189,34 @@ window.SwitchStudy.PastExam = {
           G<sub>1</sub> = ${_ov('A')}B${_ov('C')} + AB${_ov('C')} + ${_ov('A')}${_ov('B')}C + A${_ov('B')}C<br>
           G<sub>2</sub> = ${_ov('A')}${_ov('B')}C + A${_ov('B')}C + ${_ov('A')}BC + ABC
         </div>
-        <p><strong>(2) 簡単化：</strong></p>
+        <p><strong>(2) カルノー図による簡単化：</strong></p>
+        <div class="grid-3">
+          <div class="table-wrap"><table class="logic-table">
+            <thead><tr><th colspan="5">G<sub>0</sub> のカルノー図</th></tr><tr><th>C＼BA</th><th>00</th><th>01</th><th>11</th><th>10</th></tr></thead>
+            <tbody>
+              <tr><td><strong>0</strong></td><td>0</td><td class="hi-1">1</td><td>0</td><td class="hi-1">1</td></tr>
+              <tr><td><strong>1</strong></td><td>0</td><td class="hi-1">1</td><td>0</td><td class="hi-1">1</td></tr>
+            </tbody>
+          </table></div>
+          <div class="table-wrap"><table class="logic-table">
+            <thead><tr><th colspan="5">G<sub>1</sub> のカルノー図</th></tr><tr><th>C＼BA</th><th>00</th><th>01</th><th>11</th><th>10</th></tr></thead>
+            <tbody>
+              <tr><td><strong>0</strong></td><td>0</td><td>0</td><td class="hi-1">1</td><td class="hi-1">1</td></tr>
+              <tr><td><strong>1</strong></td><td class="hi-1">1</td><td class="hi-1">1</td><td>0</td><td>0</td></tr>
+            </tbody>
+          </table></div>
+          <div class="table-wrap"><table class="logic-table">
+            <thead><tr><th colspan="5">G<sub>2</sub> のカルノー図</th></tr><tr><th>C＼BA</th><th>00</th><th>01</th><th>11</th><th>10</th></tr></thead>
+            <tbody>
+              <tr><td><strong>0</strong></td><td>0</td><td>0</td><td>0</td><td>0</td></tr>
+              <tr><td><strong>1</strong></td><td class="hi-1">1</td><td class="hi-1">1</td><td class="hi-1">1</td><td class="hi-1">1</td></tr>
+            </tbody>
+          </table></div>
+        </div>
         <div class="formula-block">
-          G<sub>0</sub> = ${_ov('A')}B + A${_ov('B')} = A ⊕ B<br>
-          G<sub>1</sub> = B${_ov('C')} + ${_ov('B')}C = B ⊕ C<br>
-          G<sub>2</sub> = C
+          G<sub>0</sub> = ${_ov('A')}B + A${_ov('B')} = <strong>A ⊕ B</strong>（01列2マス＋10列2マス）<br>
+          G<sub>1</sub> = B${_ov('C')} + ${_ov('B')}C = <strong>B ⊕ C</strong>（C=0のB=1側2マス＋C=1のB=0側2マス）<br>
+          G<sub>2</sub> = <strong>C</strong>（C=1の横4マスすべて）
         </div>
         <p><strong>(3) 回路図：</strong></p>
         <div class="diagram-box">${window.SwitchStudy.Diagrams.grayConverter3()}</div>
@@ -206,6 +231,7 @@ window.SwitchStudy.PastExam = {
       question: `
         <p>マルチプレクサに関する、以下の設問に答えなさい。</p>
         <p><strong>(1)</strong> 入力 A, B, C, D、出力 Z の1ビット4チャネルマルチプレクサを考える。セレクト (S<sub>1</sub>S<sub>0</sub>)<sub>2</sub> が 00 のときは A、01 のときは B、10 のときは C、11 のときは D を選択して出力する。</p>
+        <p style="font-size:13px;font-weight:700;color:var(--accent);margin:8px 0 4px;">【問題用紙に与えられた真理値表（空欄に × または d₀〜d₃ を記入）】</p>
         <div class="table-wrap"><table class="logic-table">
           <thead><tr><th>${_ov('EI')}</th><th>S<sub>1</sub></th><th>S<sub>0</sub></th><th>D</th><th>C</th><th>B</th><th>A</th><th class="col-sep">Z</th></tr></thead>
           <tbody>
@@ -251,6 +277,7 @@ window.SwitchStudy.PastExam = {
       unitLabel: '5.4 入力方程式',
       question: `
         <p>JK-FFの入力方程式を求めることを考える。</p>
+        <p style="font-size:13px;font-weight:700;color:var(--accent);margin:8px 0 4px;">【問題用紙に与えられた表（空欄の Q⁺, J, K を記入）】</p>
         <div class="table-wrap"><table class="logic-table">
           <thead><tr><th>g<sub>1</sub></th><th>g<sub>2</sub></th><th>Q</th><th class="col-sep">Q<sup>+</sup></th><th class="col-sep">J</th><th>K</th></tr></thead>
           <tbody>
@@ -292,6 +319,26 @@ window.SwitchStudy.PastExam = {
           </tbody>
         </table></div>
         <p><strong>(4) JK-FFの入力方程式（カルノー図で × を活用して簡単化）：</strong></p>
+        <div class="grid-2">
+          <div class="table-wrap"><table class="logic-table">
+            <thead><tr><th colspan="3">J のカルノー図（g<sub>2</sub>=1 の4マスを囲む）</th></tr><tr><th>g<sub>1</sub>g<sub>2</sub> ＼ Q</th><th>0</th><th>1</th></tr></thead>
+            <tbody>
+              <tr><td><strong>00</strong></td><td>0</td><td class="hi-x">×</td></tr>
+              <tr><td><strong>01</strong></td><td class="hi-1">1</td><td class="hi-x">×</td></tr>
+              <tr><td><strong>11</strong></td><td class="hi-1">1</td><td class="hi-x">×</td></tr>
+              <tr><td><strong>10</strong></td><td>0</td><td class="hi-x">×</td></tr>
+            </tbody>
+          </table></div>
+          <div class="table-wrap"><table class="logic-table">
+            <thead><tr><th colspan="3">K のカルノー図（g<sub>1</sub>=0 の4マスを囲む）</th></tr><tr><th>g<sub>1</sub>g<sub>2</sub> ＼ Q</th><th>0</th><th>1</th></tr></thead>
+            <tbody>
+              <tr><td><strong>00</strong></td><td class="hi-x">×</td><td class="hi-1">1</td></tr>
+              <tr><td><strong>01</strong></td><td class="hi-x">×</td><td class="hi-1">1</td></tr>
+              <tr><td><strong>11</strong></td><td class="hi-x">×</td><td>0</td></tr>
+              <tr><td><strong>10</strong></td><td class="hi-x">×</td><td>0</td></tr>
+            </tbody>
+          </table></div>
+        </div>
         <div class="formula-block"><strong>J = g<sub>2</sub>,　　K = ${_ov('g<sub>1</sub>')}</strong></div>
       `
     }
@@ -311,8 +358,32 @@ window.SwitchStudy.Exercises = [
       <p>元の最小項は6個（${_ov('A')}${_ov('B')}${_ov('C')}D, ${_ov('A')}B${_ov('C')}${_ov('D')}, ${_ov('A')}${_ov('B')}CD, ${_ov('A')}B${_ov('C')}D, ${_ov('A')}BCD, AB${_ov('C')}D）。ドントケアを展開すると <span class="formula">${_ov('A')}BC${_ov('D')}, ABC${_ov('D')}, ABCD</span> の3個が加わり計9個で結合します。</p>
     `,
     answer: `
-      <p>ドントケアを含めて2段階結合すると、主項は <strong>${_ov('A')}D, ${_ov('A')}B, BD, BC</strong> の4つになります。</p>
-      <p>元の6つの最小項だけで主項表を作ると、必須主項は <strong>${_ov('A')}D</strong>（${_ov('A')}${_ov('B')}${_ov('C')}D, ${_ov('A')}${_ov('B')}CD で唯一）、<strong>${_ov('A')}B</strong>（${_ov('A')}B${_ov('C')}${_ov('D')} で唯一）、<strong>BD</strong>（AB${_ov('C')}D で唯一）の3つ。これですべての最小項が覆われるため BC は不要。</p>
+      <div class="formula-block">
+        <strong>元の最小項（6個）：</strong> ${_ov('A')}${_ov('B')}${_ov('C')}D, ${_ov('A')}B${_ov('C')}${_ov('D')}, ${_ov('A')}${_ov('B')}CD, ${_ov('A')}B${_ov('C')}D, ${_ov('A')}BCD, AB${_ov('C')}D<br>
+        <strong>ドントケア項（3個）：</strong> ${_ov('A')}BC${_ov('D')}, ABC${_ov('D')}, ABCD
+      </div>
+      <div class="grid-2">
+        <div class="table-wrap"><table class="logic-table">
+          <thead><tr><th>肯定数</th><th>最小項（DC含む）</th><th>三変数項</th><th>二変数項（主項）</th></tr></thead>
+          <tbody>
+            <tr><td>1</td><td class="mono-cell">${_ov('A')}${_ov('B')}${_ov('C')}D ✓<br>${_ov('A')}B${_ov('C')}${_ov('D')} ✓</td><td class="mono-cell">${_ov('A')}${_ov('B')}D ✓, ${_ov('A')}${_ov('C')}D ✓<br>${_ov('A')}B${_ov('C')} ✓, ${_ov('A')}B${_ov('D')} ✓</td><td class="mono-cell hi-1"><strong>${_ov('A')}D</strong><br><strong>${_ov('A')}B</strong></td></tr>
+            <tr><td>2</td><td class="mono-cell">${_ov('A')}${_ov('B')}CD ✓<br>${_ov('A')}B${_ov('C')}D ✓<br>${_ov('A')}BC${_ov('D')} × ✓</td><td class="mono-cell">${_ov('A')}CD ✓<br>${_ov('A')}BD ✓, B${_ov('C')}D ✓<br>${_ov('A')}BC ✓, BC${_ov('D')} ✓</td><td class="mono-cell hi-1"><strong>BD</strong><br><strong>BC</strong></td></tr>
+            <tr><td>3</td><td class="mono-cell">${_ov('A')}BCD ✓<br>AB${_ov('C')}D ✓<br>ABC${_ov('D')} × ✓</td><td class="mono-cell">BCD ✓<br>ABD ✓<br>ABC ✓</td><td class="mono-cell">—</td></tr>
+            <tr><td>4</td><td class="mono-cell">ABCD × ✓</td><td class="mono-cell">—</td><td class="mono-cell">—</td></tr>
+          </tbody>
+        </table></div>
+        <div class="table-wrap"><table class="logic-table">
+          <thead><tr><th>元の最小項 ＼ 主項</th><th>${_ov('A')}D ★</th><th>${_ov('A')}B ★</th><th>BD ★</th><th>BC (不要)</th></tr></thead>
+          <tbody>
+            <tr><td class="mono-cell">${_ov('A')}${_ov('B')}${_ov('C')}D</td><td class="hi-ess">✓</td><td></td><td></td><td></td></tr>
+            <tr><td class="mono-cell">${_ov('A')}B${_ov('C')}${_ov('D')}</td><td></td><td class="hi-ess">✓</td><td></td><td></td></tr>
+            <tr><td class="mono-cell">${_ov('A')}${_ov('B')}CD</td><td class="hi-ess">✓</td><td></td><td></td><td></td></tr>
+            <tr><td class="mono-cell">${_ov('A')}B${_ov('C')}D</td><td>✓</td><td>✓</td><td>✓</td><td></td></tr>
+            <tr><td class="mono-cell">${_ov('A')}BCD</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td></tr>
+            <tr><td class="mono-cell">AB${_ov('C')}D</td><td></td><td></td><td class="hi-ess">✓</td><td></td></tr>
+          </tbody>
+        </table></div>
+      </div>
       <div class="formula-block"><strong>解答： Z = ${_ov('A')}D + ${_ov('A')}B + BD</strong></div>
     `
   },
