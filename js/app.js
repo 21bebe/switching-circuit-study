@@ -32,7 +32,7 @@
       S.Assignments.forEach((a) => ids.push('done-' + a.id));
     }
     if (S.GapTopics && S.GapTopics.items) {
-      S.GapTopics.items.forEach((g) => ids.push('done-' + g.problem.id));
+      S.GapTopics.items.forEach((g) => ids.push('done-' + (g.problem ? g.problem.id : g.id)));
     }
     return ids;
   }
@@ -686,20 +686,54 @@
     if (!gt) return renderHome(mainEl);
 
     const all = gt.items;
-    const doneTotal = all.filter((g) => progress.checks['done-' + g.problem.id]).length;
+    const checkKey = (g) => 'done-' + (g.problem ? g.problem.id : g.id);
+    const doneTotal = all.filter((g) => progress.checks[checkKey(g)]).length;
     const critCount = all.filter((g) => g.severity === 'critical').length;
     const partCount = all.filter((g) => g.severity === 'partial').length;
 
     const filtered = all.filter((g) => {
       if (gapState.filter === 'all') return true;
-      if (gapState.filter === 'todo') return !progress.checks['done-' + g.problem.id];
+      if (gapState.filter === 'todo') return !progress.checks[checkKey(g)];
       return g.severity === gapState.filter;
     });
 
     const cardsHtml = filtered.length
       ? filtered.map((g) => {
           const p = g.problem;
-          const done = !!progress.checks['done-' + p.id];
+          const ck = checkKey(g);
+          const done = !!progress.checks[ck];
+          const probHtml = p
+            ? `
+              <div class="focus-problem-box">
+                <div class="exam-problem-head" style="margin-bottom:8px;">
+                  <div>
+                    <span class="tag tag-blue">教科書の未出題例題</span>
+                    <span class="tag">${p.badge}</span>
+                  </div>
+                  <label style="display:inline-flex;align-items:center;gap:6px;font-size:13px;cursor:pointer;font-weight:700;color:${done ? 'var(--ok)' : 'var(--ink-muted)'};">
+                    <input type="checkbox" data-check-id="${ck}" ${done ? 'checked' : ''} style="width:16px;height:16px;accent-color:var(--ok);">
+                    解けた！
+                  </label>
+                </div>
+                <h3 style="margin:4px 0 10px;font-size:16px;">${p.title}</h3>
+                <div class="exam-q-box" style="background:var(--bg-surface);">${p.question}</div>
+                <div class="reveal-controls">
+                  <button class="btn btn-sm" data-toggle-panel="hint-${p.id}">ヒントを見る</button>
+                  <button class="btn btn-sm btn-primary" data-toggle-panel="ans-${p.id}">解答・解説を表示</button>
+                </div>
+                <div id="hint-${p.id}" class="reveal-panel hint-panel"><strong>解法のヒント：</strong>${p.hint}</div>
+                <div id="ans-${p.id}" class="reveal-panel ans-panel">${p.answer}</div>
+              </div>
+            `
+            : `
+              <div class="focus-problem-box" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;padding:12px 16px;">
+                <span style="font-size:13px;color:var(--ink-secondary);">※ この単元は教科書に該当例題・演習がないため、上の要点・図・公式を押さえればOKです。</span>
+                <label style="display:inline-flex;align-items:center;gap:6px;font-size:13px;cursor:pointer;font-weight:700;color:${done ? 'var(--ok)' : 'var(--ink-muted)'};">
+                  <input type="checkbox" data-check-id="${ck}" ${done ? 'checked' : ''} style="width:16px;height:16px;accent-color:var(--ok);">
+                  要点を理解した！
+                </label>
+              </div>
+            `;
           return `
             <section class="focus-card ${done ? 'is-done' : ''}" id="${g.id}">
               <div class="focus-card-head">
@@ -721,26 +755,7 @@
               <div class="focus-subhead">要点まとめ＆完全回路図・チャート</div>
               <div>${g.summaryHtml}</div>
 
-              <div class="focus-problem-box">
-                <div class="exam-problem-head" style="margin-bottom:8px;">
-                  <div>
-                    <span class="tag tag-warn">穴埋め予想問題</span>
-                    <span class="tag">${p.badge}</span>
-                  </div>
-                  <label style="display:inline-flex;align-items:center;gap:6px;font-size:13px;cursor:pointer;font-weight:700;color:${done ? 'var(--ok)' : 'var(--ink-muted)'};">
-                    <input type="checkbox" data-check-id="done-${p.id}" ${done ? 'checked' : ''} style="width:16px;height:16px;accent-color:var(--ok);">
-                    潰した！
-                  </label>
-                </div>
-                <h3 style="margin:4px 0 10px;font-size:16px;">${p.title}</h3>
-                <div class="exam-q-box" style="background:var(--bg-surface);">${p.question}</div>
-                <div class="reveal-controls">
-                  <button class="btn btn-sm" data-toggle-panel="hint-${p.id}">ヒントを見る</button>
-                  <button class="btn btn-sm btn-primary" data-toggle-panel="ans-${p.id}">解答・解説を表示</button>
-                </div>
-                <div id="hint-${p.id}" class="reveal-panel hint-panel"><strong>解法のヒント：</strong>${p.hint}</div>
-                <div id="ans-${p.id}" class="reveal-panel ans-panel">${p.answer}</div>
-              </div>
+              ${probHtml}
             </section>
           `;
         }).join('')
@@ -1045,7 +1060,7 @@
     }
     if (S.GapTopics && S.GapTopics.items) {
       S.GapTopics.items.forEach((g) => {
-        const text = `${g.num} ${g.title} ${strip(g.summaryHtml)} ${strip(g.problem.question)}`;
+        const text = `${g.num} ${g.title} ${strip(g.summaryHtml)} ${g.problem ? strip(g.problem.question) : ''}`;
         if (text.toLowerCase().includes(q)) {
           results.push({ href: '#gaps', tag: `未網羅 ${g.num}`, title: g.title, snippet: g.statusText });
         }

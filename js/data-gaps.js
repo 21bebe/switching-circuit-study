@@ -11,7 +11,7 @@ window.SwitchStudy = window.SwitchStudy || {};
   window.SwitchStudy.GapTopics = {
     meta: {
       title: '課題・過去問の未網羅トピック総まとめ（穴場完全攻略）',
-      subtitle: '課題全12問と過去問全6問を解き終えた人が「本番で初見になりやすい盲点」だけを試験範囲から抽出。オーバーフロー検出器・加減算器・プライオリティエンコーダ・SRラッチ/JK発振対策・FF時間定数＆メタステーブル・非同期カウンタ遅延計算など、9つの穴をこれで完全に塞ぎます。'
+      subtitle: '課題全12問と過去問全6問でカバーできていない試験範囲の盲点9テーマを整理。問題はオリジナル予想問題ではなく、教科書に実在する未出題の例題（例題 4.5〜4.7, 4.9〜4.10, 4.15〜4.16, 5.3, 5.6）だけを収録しています。'
     },
 
     coverageTableHtml: `
@@ -61,22 +61,27 @@ window.SwitchStudy = window.SwitchStudy || {};
         `,
         problem: {
           id: 'gp-01',
-          badge: '予想問題（記述＋式展開）',
-          title: '全加算器の構成と4ビットCLAの C₂ の展開',
+          badge: '教科書 例題 4.5・4.6（p.73〜74）',
+          title: '【例題 4.5・4.6】1ビット半加算器および全加算器の設計',
           question: `
             <ol>
-              <li>半加算器と全加算器の機能の違いを一言で説明し、全加算器の和 S と桁上げ C<sup>+</sup> の論理式を書け。</li>
-              <li>4ビット並列加算器の問題点と、それを解決する桁上げ先見加算器（CLA）の考え方を説明せよ。</li>
-              <li><span class="formula">G<sub>i</sub>=A<sub>i</sub>B<sub>i</sub>, P<sub>i</sub>=A<sub>i</sub>⊕B<sub>i</sub></span> を用いて、CLA の 3桁目の桁上げ <span class="formula">C<sub>2</sub></span> を <span class="formula">G, P, C<sup>-</sup></span> のみで表せ。</li>
+              <li><strong>[例題 4.5]</strong> 2つの1ビット入力 A, B を加算し、和 S と桁上げ C を出力する半加算器（HA）の真理値表と論理式を求めよ。</li>
+              <li><strong>[例題 4.6]</strong> 下位からの桁上げ C<sup>-</sup> も含めて加算する1ビット全加算器（FA）の和 S と桁上げ C<sup>+</sup> の論理式を求めよ。</li>
             </ol>
           `,
-          hint: `<p>(1) 下位からの桁上げ入力 C<sup>-</sup> があるかどうか。(3) C<sub>2</sub> = G<sub>2</sub> + P<sub>2</sub>C<sub>1</sub> に C<sub>1</sub> = G<sub>1</sub> + P<sub>1</sub>G<sub>0</sub> + P<sub>1</sub>P<sub>0</sub>C<sup>-</sup> を代入！</p>`,
+          hint: `<p>半加算器は XOR と AND 各1個。全加算器は真理値表（8行）から加法標準形を作り、XOR を使って <span class="formula">A ⊕ B</span> でくくると綺麗にまとまります。</p>`,
           answer: `
             <ol>
-              <li>半加算器は2入力（A, B）のみを加算するのに対し、全加算器は<strong>下位からの桁上げ入力 C<sup>-</sup> も含めた3入力</strong>を加算できる。<br>
-                <span class="formula">S = C<sup>-</sup> ⊕ (A ⊕ B),　C<sup>+</sup> = C<sup>-</sup>(A ⊕ B) + AB</span></li>
-              <li>並列加算器は下位の桁上げが上位へ順次伝搬するためビット数に比例して遅延が増大する。CLAは各桁の生成 G<sub>i</sub> と伝搬 P<sub>i</sub> を用いて、前段の桁上げを待たずに全桁の桁上げを入力から<strong>並列に先取り計算</strong>することで高速化する。</li>
-              <li><div class="formula-block"><strong>C<sub>2</sub> = G<sub>2</sub> + P<sub>2</sub>G<sub>1</sub> + P<sub>2</sub>P<sub>1</sub>G<sub>0</sub> + P<sub>2</sub>P<sub>1</sub>P<sub>0</sub>C<sup>-</sup></strong></div></li>
+              <li><strong>半加算器（例題 4.5）：</strong><br>
+                <div class="formula-block"><strong>S = A ⊕ B,　　C = A · B</strong></div>
+              </li>
+              <li><strong>全加算器（例題 4.6）：</strong><br>
+                <div class="formula-block">
+                  <strong>S = C<sup>-</sup> ⊕ (A ⊕ B)</strong><br>
+                  <strong>C<sup>+</sup> = C<sup>-</sup>(A ⊕ B) + AB</strong>
+                </div>
+                <p style="font-size:13px;"><a href="#textbook">→ 教科書ページで例題 4.5・4.6 の全8行真理値表・途中変形を見る</a></p>
+              </li>
             </ol>
           `
         }
@@ -107,30 +112,7 @@ window.SwitchStudy = window.SwitchStudy || {};
           </div>
           <div class="diagram-box">${D.overflowDetector()}<div class="diagram-caption">4ビット加算器＋オーバーフロー検出器（V = C₃ ⊕ C₂）</div></div>
         `,
-        problem: {
-          id: 'gp-02',
-          badge: '予想問題（超頻出候補・手計算＋記述）',
-          title: '2の補数加算のオーバーフロー判定と検出原理',
-          question: `
-            <ol>
-              <li>4ビット符号付き2進数（2の補数表現）で表せる10進数の範囲を答えよ。</li>
-              <li>次の2つの加算について、和・桁上げ C<sub>2</sub>, C<sub>3</sub>・オーバーフロー出力 V を求め、オーバーフローの有無を判定せよ。<br>
-                (a) <span class="formula">0111 + 0001</span>　　(b) <span class="formula">1001 + 1110</span></li>
-              <li>最上位の桁上げ C<sub>3</sub> だけではオーバーフローを判定できない理由を、具体例を1つ挙げて説明せよ。</li>
-            </ol>
-          `,
-          hint: `<p>(a) +7 + +1 = +8（範囲外！）。(b) -7 + -2 = -9（範囲外！）。(3) (-1)+(-1)=-2 や (+5)+(+4)=+9 の例が鉄板です。</p>`,
-          answer: `
-            <ol>
-              <li><strong>-8 〜 +7</strong>（1000 〜 0111）</li>
-              <li>
-                (a) <span class="formula">0111(+7) + 0001(+1) = (0)1000(-8)</span>：C<sub>2</sub>=1, C<sub>3</sub>=0 → <strong>V = 0⊕1 = 1（オーバーフローあり）</strong><br>
-                (b) <span class="formula">1001(-7) + 1110(-2) = (1)0111(+7)</span>：C<sub>2</sub>=0, C<sub>3</sub>=1 → <strong>V = 1⊕0 = 1（オーバーフローあり）</strong>
-              </li>
-              <li>例えば <span class="formula">1111(-1) + 1111(-1) = (1)1110(-2)</span> では最上位の桁上げ C<sub>3</sub>=1 が発生するが、結果は -2 で正しくオーバーフローではない（C<sub>2</sub>=1, C<sub>3</sub>=1 で V=0）。逆に正＋正のオーバーフローでは C<sub>3</sub>=0 でも誤りとなるため、C<sub>3</sub> と C<sub>2</sub> の XOR で判定する必要がある。</li>
-            </ol>
-          `
-        }
+        problem: null
       },
 
       /* ==================== GAP 03 ==================== */
@@ -158,25 +140,7 @@ window.SwitchStudy = window.SwitchStudy || {};
           </ul>
           <div class="diagram-box">${D.adderSubtractor4()}<div class="diagram-caption">4ビット加減算器（XOR×4の1の補数器 ＋ FA×4の並列加算器）</div></div>
         `,
-        problem: {
-          id: 'gp-03',
-          badge: '予想問題（動作説明＋計算）',
-          title: '4ビット加減算器の仕組みと減算の実行',
-          question: `
-            <ol>
-              <li>4ビット並列加算器に XOR ゲート4個を追加するだけで減算もできるようになる理由（2の補数との関係）を説明せよ。</li>
-              <li>図の4ビット加減算器で <span class="formula">A = 0110 (+6), B = 0010 (+2)</span> として減算（S=1）を行うとき、1の補数器の出力 B'、C<sup>-</sup>、加算器の和 S<sub>3..0</sub>、最上位桁上げ C<sub>3</sub> を求めよ。</li>
-            </ol>
-          `,
-          hint: `<p>B = 0010 を反転すると 1101。そこに C<sup>-</sup> = 1 を足すと 1110（=-2）になり、0110 + 1110 を計算します。</p>`,
-          answer: `
-            <ol>
-              <li>減算 <span class="formula">A - B</span> は2の補数を用いると <span class="formula">A + ${ov('B')} + 1</span> と表せる。減算時（S=1）に XOR で B の全ビットを反転（1の補数 ${ov('B')}）し、同時に最下位桁上げ入力 C<sup>-</sup> に 1 を加えることで 2の補数加算として減算を実現できるため。</li>
-              <li>B' = <strong>1101</strong>、C<sup>-</sup> = <strong>1</strong>。<br>
-                加算：<span class="formula">0110 + 1101 + 1 = (1)0100</span> → 和 S<sub>3..0</sub> = <strong>0100 (+4)</strong>、C<sub>3</sub> = <strong>1</strong>。</li>
-            </ol>
-          `
-        }
+        problem: null
       },
 
       /* ==================== GAP 04 ==================== */
@@ -216,15 +180,17 @@ window.SwitchStudy = window.SwitchStudy || {};
         `,
         problem: {
           id: 'gp-04',
-          badge: '確認問題（最小ゲート構成）',
-          title: '1ビット比較器の Z₁ を NOR ゲート1個で作る理由',
-          question: `<p>1ビット比較器において、<span class="formula">Z<sub>1</sub> = ${ov('A')}${ov('B')} + AB</span> を直接 AND/OR で組む代わりに、<span class="formula">Z<sub>0</sub></span> と <span class="formula">Z<sub>2</sub></span> の <strong>NOR</strong>（<span class="formula">${ov('Z<sub>0</sub> + Z<sub>2</sub>')}</span>）で作れることをド・モルガンの定理で証明せよ。</p>`,
-          hint: `<p>Z<sub>0</sub>=A${ov('B')}, Z<sub>2</sub>=${ov('A')}B を代入してド・モルガンで展開するか、「A&gt;B でも A&lt;B でもないなら A=B」を使います。</p>`,
+          badge: '教科書 例題 4.7（p.82）',
+          title: '【例題 4.7】1ビット比較器の設計',
+          question: `<p>2つの1ビットデータ A, B を比較し、<span class="formula">A&gt;B</span> のとき Z<sub>0</sub>=1、<span class="formula">A=B</span> のとき Z<sub>1</sub>=1、<span class="formula">A&lt;B</span> のとき Z<sub>2</sub>=1 となる1ビット比較器を設計せよ。</p>`,
+          hint: `<p>A, B の4通りの真理値表から Z<sub>0</sub>=A${ov('B')}, Z<sub>2</sub>=${ov('A')}B を求め、Z<sub>1</sub> は <span class="formula">${ov('Z<sub>0</sub> + Z<sub>2</sub>')}</span>（NORゲート1個）で表すと最小構成になります。</p>`,
           answer: `
             <div class="formula-block">
-              ${ov('Z<sub>0</sub> + Z<sub>2</sub>')} = ${ov('A' + ov('B') + ' + ' + ov('A') + 'B')} = (${ov('A')} + B)(A + ${ov('B')}) = ${ov('A')}A + ${ov('A')}${ov('B')} + BA + B${ov('B')} = <strong>${ov('A')}${ov('B')} + AB = Z<sub>1</sub></strong>
+              Z<sub>0</sub> = A${ov('B')}　(A &gt; B)<br>
+              Z<sub>1</sub> = ${ov('A')}${ov('B')} + AB = ${ov('Z<sub>0</sub> + Z<sub>2</sub>')}　(A = B)<br>
+              Z<sub>2</sub> = ${ov('A')}B　(A &lt; B)
             </div>
-            <p>A&gt;B でも A&lt;B でもないときに必ず A=B となるため、NORゲート1個だけでゲート数を節約できる！</p>
+            <p style="font-size:13px;">※ 回路図は上の「1ビット比較器の完全ゲート回路図」を参照。</p>
           `
         }
       },
@@ -273,19 +239,29 @@ window.SwitchStudy = window.SwitchStudy || {};
         `,
         problem: {
           id: 'gp-05',
-          badge: '予想問題（記述＋真理値表＋論理式）',
-          title: 'プライオリティエンコーダの設計と通常エンコーダとの違い',
+          badge: '教科書 例題 4.9・4.10（p.84〜86）',
+          title: '【例題 4.9・4.10】2ビットエンコーダと8入力3出力プライオリティエンコーダの設計',
           question: `
             <ol>
-              <li>通常の4入力2出力エンコーダに <span class="formula">I<sub>2</sub>=1, I<sub>1</sub>=1</span> を同時に入力すると出力 (Z<sub>1</sub>, Z<sub>0</sub>) はどうなり、なぜ問題となるか説明せよ。</li>
-              <li>I<sub>3</sub> を最優先とする4入力2出力プライオリティエンコーダ（GS付き）の論理式 Z<sub>1</sub>, Z<sub>0</sub>, GS を求めよ。</li>
+              <li><strong>[例題 4.9]</strong> 4入力（I<sub>0</sub>〜I<sub>3</sub>）2出力（Z<sub>1</sub>, Z<sub>0</sub>）の通常エンコーダの論理式を求めよ。また、I<sub>3</sub> を最優先とするプライオリティエンコーダ（GS付き）の論理式を求めよ。</li>
+              <li><strong>[例題 4.10]</strong> イネーブル入力 ${ov('EI')}（0でON）と GS を持つ8入力3出力プライオリティエンコーダ（I<sub>7</sub>最優先）の論理式 Z<sub>2</sub>, Z<sub>1</sub>, Z<sub>0</sub>, GS を示せ。</li>
             </ol>
           `,
-          hint: `<p>(1) 通常エンコーダは Z<sub>1</sub>=I<sub>2</sub>+I<sub>3</sub>, Z<sub>0</sub>=I<sub>1</sub>+I<sub>3</sub> なので両方 1 になります。(2) Z<sub>0</sub>=1 になるのは I<sub>3</sub>=1 のとき、または「I<sub>3</sub>=0 かつ I<sub>2</sub>=0 かつ I<sub>1</sub>=1」のとき！</p>`,
+          hint: `<p>例題 4.10 では上位入力が 1 なら下位はすべて ×（ドントケア）になるため、上位が 0 の条件（否定）を掛けてORをとります。</p>`,
           answer: `
             <ol>
-              <li>通常エンコーダでは <span class="formula">Z<sub>1</sub> = 1+0 = 1, Z<sub>0</sub> = 1+0 = 1</span> となり、入力されていない <strong>I<sub>3</sub>（3 = 11）を表す誤った符号</strong>が出力されてしまう。</li>
-              <li><div class="formula-block"><strong>Z<sub>1</sub> = I<sub>3</sub> + I<sub>2</sub>,　　Z<sub>0</sub> = I<sub>3</sub> + ${ov('I<sub>2</sub>')}I<sub>1</sub>,　　GS = I<sub>3</sub> + I<sub>2</sub> + I<sub>1</sub> + I<sub>0</sub></strong></div></li>
+              <li><strong>例題 4.9：</strong><br>
+                通常：<span class="formula">Z<sub>1</sub> = I<sub>2</sub> + I<sub>3</sub>,　Z<sub>0</sub> = I<sub>1</sub> + I<sub>3</sub></span><br>
+                優先付：<span class="formula">Z<sub>1</sub> = I<sub>3</sub> + I<sub>2</sub>,　Z<sub>0</sub> = I<sub>3</sub> + ${ov('I<sub>2</sub>')}I<sub>1</sub>,　GS = I<sub>3</sub> + I<sub>2</sub> + I<sub>1</sub> + I<sub>0</sub></span>
+              </li>
+              <li><strong>例題 4.10：</strong><br>
+                <div class="formula-block">
+                  Z<sub>2</sub> = (I<sub>7</sub> + I<sub>6</sub> + I<sub>5</sub> + I<sub>4</sub>) · EI<br>
+                  Z<sub>1</sub> = (I<sub>7</sub> + I<sub>6</sub> + ${ov('I<sub>5</sub>')}${ov('I<sub>4</sub>')}I<sub>3</sub> + ${ov('I<sub>5</sub>')}${ov('I<sub>4</sub>')}I<sub>2</sub>) · EI<br>
+                  Z<sub>0</sub> = (I<sub>7</sub> + ${ov('I<sub>6</sub>')}I<sub>5</sub> + ${ov('I<sub>6</sub>')}${ov('I<sub>4</sub>')}I<sub>3</sub> + ${ov('I<sub>6</sub>')}${ov('I<sub>4</sub>')}${ov('I<sub>2</sub>')}I<sub>1</sub>) · EI<br>
+                  GS = (I<sub>7</sub> + I<sub>6</sub> + I<sub>5</sub> + I<sub>4</sub> + I<sub>3</sub> + I<sub>2</sub> + I<sub>1</sub> + I<sub>0</sub>) · EI
+                </div>
+              </li>
             </ol>
           `
         }
@@ -315,13 +291,28 @@ window.SwitchStudy = window.SwitchStudy || {};
         `,
         problem: {
           id: 'gp-06',
-          badge: '予想問題（デコーダ利用構成）',
-          title: 'デコーダを用いた4チャネルMUXの構成と動作説明',
-          question: `<p>2ビットデコーダ（入力 S<sub>1</sub>, S<sub>0</sub>、出力 D<sub>0</sub>〜D<sub>3</sub>）とAND・ORゲートを用いて、1ビット4チャネルマルチプレクサ（入力 A,B,C,D、出力 Z）を構成する論理式を書き、その動作原理を説明せよ。</p>`,
-          hint: `<p>デコーダ出力は常に1本だけが1になる性質を使います。</p>`,
+          badge: '教科書 例題 4.15・4.16（p.91〜92）',
+          title: '【例題 4.15・4.16】4ビット2ch MUX と 2ビット4ch DEMUX の設計',
+          question: `
+            <ol>
+              <li><strong>[例題 4.15]</strong> S=1 で A チャネル (A<sub>3..0</sub>)、S=0 で B チャネル (B<sub>3..0</sub>) を出力する4ビット2チャネルマルチプレクサ（${ov('EI')} 付き）の論理関数 Z<sub>i</sub>（i=0..3）を求めよ。</li>
+              <li><strong>[例題 4.16]</strong> 2ビット入力 (D<sub>1</sub>D<sub>0</sub>) をセレクト (S<sub>1</sub>S<sub>0</sub>) に応じて4チャネル（ch.0〜ch.3）へ出力する2ビット4チャネルデマルチプレクサ（${ov('EI')} 付き）の論理関数を求めよ。</li>
+            </ol>
+          `,
+          hint: `<p>多ビット構成は1ビットの論理式にビット添字 i を付けるだけで全ビット同じ形になります。</p>`,
           answer: `
-            <div class="formula-block"><strong>Z = D<sub>0</sub>·A + D<sub>1</sub>·B + D<sub>2</sub>·C + D<sub>3</sub>·D</strong></div>
-            <p><strong>動作原理：</strong>2ビットデコーダはセレクト入力 (S<sub>1</sub>S<sub>0</sub>) の2進値に対応する1本の出力 D<sub>k</sub> だけを 1 にし、他をすべて 0 にする。その結果、各ANDゲートがデータの開閉スイッチとして働き、選ばれた1チャネルの入力データだけがORゲートを通って出力 Z に出力される。</p>
+            <ol>
+              <li><strong>例題 4.15（4ビット2ch MUX）：</strong>
+                <div class="formula-block"><strong>Z<sub>i</sub> = (A<sub>i</sub>S + B<sub>i</sub>${ov('S')}) · EI</strong>　（i = 0, 1, 2, 3）</div>
+              </li>
+              <li><strong>例題 4.16（2ビット4ch DEMUX）：</strong>
+                <div class="formula-block">
+                  i = 0, 1 について：<br>
+                  <strong>Z<sub>3i</sub> = D<sub>i</sub>S<sub>1</sub>S<sub>0</sub>EI,　Z<sub>2i</sub> = D<sub>i</sub>S<sub>1</sub>${ov('S<sub>0</sub>')}EI,　Z<sub>1i</sub> = D<sub>i</sub>${ov('S<sub>1</sub>')}S<sub>0</sub>EI,　Z<sub>0i</sub> = D<sub>i</sub>${ov('S<sub>1</sub>')}${ov('S<sub>0</sub>')}EI</strong>
+                </div>
+                <div class="diagram-box">${D.demux2bit4ch()}<div class="diagram-caption">例題 4.16：2ビット4チャネルデマルチプレクサ完全回路図</div></div>
+              </li>
+            </ol>
           `
         }
       },
@@ -355,22 +346,24 @@ window.SwitchStudy = window.SwitchStudy || {};
         `,
         problem: {
           id: 'gp-07',
-          badge: '予想問題（5.1・5.3 記述必出！）',
-          title: '順序回路の特徴とJK-FFの発振（レーシング）対策',
+          badge: '教科書 例題 5.3・5.6・5.7（p.100, 109〜110）',
+          title: '【例題 5.3・5.6・5.7】SR-FFのNAND/NOR構成と、SR-FFによるT-FF・JK-FF設計',
           question: `
             <ol>
-              <li>組合せ論理回路と順序回路の違いを簡潔に説明せよ。</li>
-              <li>単純なJK-FFで <span class="formula">J = K = 1</span> としたときに起こり得る問題点と、それを防ぐ2つの方式を説明せよ。</li>
-              <li>SR-FFの入力方程式（<span class="formula">S=g<sub>2</sub>${ov('Q')}, R=${ov('g<sub>1</sub>')}Q</span>）を用いて、SR-FFから T-FF を設計せよ。</li>
+              <li><strong>[例題 5.3]</strong> SR-FFの特性方程式 <span class="formula">Q<sup>+</sup> = S + ${ov('R')}Q</span> から、NAND構成およびNOR構成を導け。</li>
+              <li><strong>[例題 5.6]</strong> SR-FFの入力方程式（<span class="formula">S = g<sub>2</sub>${ov('Q')}, R = ${ov('g<sub>1</sub>')}Q</span>）を用いて、SR-FF から T-FF を設計せよ。</li>
+              <li><strong>[例題 5.7]</strong> 同様に、SR-FF から JK-FF を設計せよ。</li>
             </ol>
           `,
-          hint: `<p>(2) クロックが 1 のあいだ出力が反転し続ける現象＝発振（レーシング）。(3) T-FFの特性方程式は <span class="formula">Q<sup>+</sup>=${ov('T')}Q+T${ov('Q')}</span> なので g<sub>1</sub>=${ov('T')}, g<sub>2</sub>=T。</p>`,
+          hint: `<p>例題 5.3 は二重否定＋ド・モルガン。例題 5.6 は T-FF の特性方程式より g<sub>1</sub>=${ov('T')}, g<sub>2</sub>=T。例題 5.7 は JK-FF より g<sub>1</sub>=${ov('K')}, g<sub>2</sub>=J。</p>`,
           answer: `
             <ol>
-              <li>組合せ回路は現在の入力値のみで出力が一意に決まるのに対し、順序回路は記憶素子（FF）を持ち、<strong>現在の入力と過去の履歴（現在状態 Q）</strong>の両方によって次の状態と出力が決まる。</li>
-              <li>問題点：Cp=1 の期間が長いと出力が 0 と 1 を繰り返す<strong>発振（レーシング）</strong>が起きる。<br>
-                対策：① <strong>エッジトリガ型</strong>（クロックの立ち上がり/立ち下がりの瞬間だけ動作させる）、② <strong>マスタースレーブ型</strong>（2段のFFを使い、Cp=1でマスターに取り込み、Cp=0でスレーブへ出力することで帰還ループを切る）。</li>
-              <li><span class="formula">g<sub>1</sub>=${ov('T')}, g<sub>2</sub>=T</span> を代入して <strong><span class="formula">S = T${ov('Q')}, R = TQ</span></strong>（上の例題5.6の回路図）。</li>
+              <li><strong>例題 5.3：</strong><br>
+                NAND構成：<span class="formula">Q<sup>+</sup> = ${ov(ov('S') + ' · ' + ov(ov('R') + 'Q'))}</span>（負論理 ${ov('S')}, ${ov('R')} のクロスカップルNANDラッチ）<br>
+                NOR構成：<span class="formula">Q<sup>+</sup> = ${ov('R + ' + ov('S + Q'))}</span>（正論理 R, S のクロスカップルNORラッチ）
+              </li>
+              <li><strong>例題 5.6（SR→T）：</strong> <span class="formula">g<sub>1</sub>=${ov('T')}, g<sub>2</sub>=T</span> を代入 → <strong><span class="formula">S = T${ov('Q')},　R = TQ</span></strong></li>
+              <li><strong>例題 5.7（SR→JK）：</strong> <span class="formula">g<sub>1</sub>=${ov('K')}, g<sub>2</sub>=J</span> を代入 → <strong><span class="formula">S = J${ov('Q')},　R = KQ</span></strong></li>
             </ol>
           `
         }
@@ -401,30 +394,7 @@ window.SwitchStudy = window.SwitchStudy || {};
           </div>
           <div class="diagram-box">${D.ffTiming()}<div class="diagram-caption">FFの時間定数（Tsetup / Thold / Tacc）とメタステーブル状態</div></div>
         `,
-        problem: {
-          id: 'gp-08',
-          badge: '予想問題（最優先！記述＋手計算）',
-          title: 'FFの時間制約チェック・メタステーブル・最小クロック周期',
-          question: `
-            <p>あるD-FF（出力 ${ov('Q')} を D へ帰還）の時間定数が <span class="formula">T<sub>setup</sub> = 8 ns</span>、<span class="formula">T<sub>hold</sub> = 5 ns</span>、<span class="formula">T<sub>acc</sub><sup>-</sup> = 6 ns</span>、<span class="formula">T<sub>acc</sub><sup>+</sup> = 17 ns</span> であるとする。</p>
-            <ol>
-              <li>セットアップタイムとホールドタイムの定義をそれぞれ簡潔に説明せよ。</li>
-              <li>セットアップタイム違反またはホールドタイム違反が起きると発生し得る不安定な状態を何と呼ぶか？</li>
-              <li>このFFはホールドタイム要件を満たすか？また、正常動作する最小クロック周期 <span class="formula">T<sub>Cp,min</sub></span> [ns] と最大クロック周波数 <span class="formula">f<sub>max</sub></span> [MHz] を求めよ。</li>
-            </ol>
-          `,
-          hint: `<p>(3) ホールド：<span class="formula">5 ≦ 6</span> か確認。周期：<span class="formula">8 + 17 = 25 ns</span>。1 / (25 ns) = 1000 / 25 MHz = 40 MHz（電卓なしで暗算OK！）。</p>`,
-          answer: `
-            <ol>
-              <li><strong>セットアップタイム</strong>：クロックエッジの直前に入力信号を確定させておかなければならない時間。<br>
-                <strong>ホールドタイム</strong>：クロックエッジの直後に入力信号を保持し続けなければならない時間。</li>
-              <li><strong>メタステーブル（Meta-stable）状態</strong>。</li>
-              <li>ホールド要件：<span class="formula">T<sub>hold</sub> (5 ns) ≦ T<sub>acc</sub><sup>-</sup> (6 ns)</span> より <strong>満たす（違反なし）</strong>。<br>
-                最小クロック周期：<span class="formula">T<sub>Cp,min</sub> = T<sub>setup</sub> + T<sub>acc</sub><sup>+</sup> = 8 + 17 = <strong>25 ns</strong></span>。<br>
-                最大クロック周波数：<span class="formula">f<sub>max</sub> = 1 / (25 × 10<sup>-9</sup>) = 1000 / 25 = <strong>40 MHz</strong></span>。</li>
-            </ol>
-          `
-        }
+        problem: null
       },
 
       /* ==================== GAP 09 ==================== */
@@ -450,26 +420,7 @@ window.SwitchStudy = window.SwitchStudy || {};
           </ul>
           <div class="diagram-box">${D.asyncCounter4()}<div class="diagram-caption">非同期式4ビットカウンタと遅延累積（+Tacc → +2Tacc → +3Tacc → +4Tacc）</div></div>
         `,
-        problem: {
-          id: 'gp-09',
-          badge: '予想問題（遅延原因＋周波数計算＋記述）',
-          title: '非同期式カウンタの遅延原因・最大周波数・ダウンカウンタ接続',
-          question: `
-            <ol>
-              <li>非同期式カウンタで遅延が大きくなる原因を簡潔に説明せよ。</li>
-              <li>アクセスタイム <span class="formula">T<sub>acc</sub> = 10 ns</span> の負エッジ型T-FFを <strong>5個</strong> 直列に接続した非同期式 32 進カウンタを考える。正常に読み取れるクロック周期 <span class="formula">T<sub>Cp</sub></span> [ns] と最大クロック周波数 <span class="formula">f<sub>Cp</sub></span> [MHz] の条件を求めよ。</li>
-              <li>このカウンタを「アップカウンタ」から「ダウンカウンタ」に変更するには、各FF間の接続をどう変えればよいか？</li>
-            </ol>
-          `,
-          hint: `<p>(2) 5段なので <span class="formula">5 × 10 ns = 50 ns</span> → <span class="formula">1 / (50 ns) = 1000 / 50 = 20 MHz</span>。(3) 負エッジでは Q ではなく ${ov('Q')} を次段のクロックに入れます！</p>`,
-          answer: `
-            <ol>
-              <li>前段のFFの出力が変化してから次段のFFが動作する直列（リプル）構造のため、<strong>各FFのアクセスタイム T<sub>acc</sub> が段数 n 倍に累積する</strong>ため。</li>
-              <li>5段分の遅延は <span class="formula">5 × 10 ns = 50 ns</span>。よって <strong><span class="formula">T<sub>Cp</sub> &gt; 50 ns</span></strong>、最大周波数は <strong><span class="formula">f<sub>Cp</sub> &lt; 1 / (50 × 10<sup>-9</sup>) = 20 MHz</span></strong>。</li>
-              <li>前段FFの <strong>Q<sub>i</sub> ではなく反転出力 ${ov('Q<sub>i</sub>')}</strong> を次段FFのクロック入力へ接続する。</li>
-            </ol>
-          `
-        }
+        problem: null
       }
     ]
   };
