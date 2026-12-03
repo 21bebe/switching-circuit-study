@@ -429,52 +429,47 @@ window.SwitchStudy.Diagrams = {
   mux4From2() {
     return this._svg(500, 265, `
       <!-- MUX0 (A, B) -->
-      <polygon class="box-b" points="110,20 175,35 175,85 110,100"/>
-      <text x="122" y="54" class="lbl-s">0</text>
-      <text x="122" y="78" class="lbl-s">1</text>
-      <text x="136" y="65" class="lbl-b">MUX0</text>
-      <path class="w" d="M40,46 L110,46"/><text x="18" y="50" class="lbl">A</text>
+      <polygon class="box-b" points="110,18 176,34 176,86 110,102"/>
+      <text x="120" y="52" class="lbl-s">0</text>
+      <text x="120" y="76" class="lbl-s">1</text>
+      <text x="135" y="64" class="lbl-b">MUX0</text>
+      <path class="w" d="M40,44 L110,44"/><text x="18" y="48" class="lbl">A</text>
       <path class="w" d="M40,74 L110,74"/><text x="18" y="78" class="lbl">B</text>
 
       <!-- MUX1 (C, D) -->
-      <polygon class="box-b" points="110,120 175,135 175,185 110,200"/>
-      <text x="122" y="154" class="lbl-s">0</text>
-      <text x="122" y="178" class="lbl-s">1</text>
-      <text x="136" y="165" class="lbl-b">MUX1</text>
-      <path class="w" d="M40,146 L110,146"/><text x="18" y="150" class="lbl">C</text>
-      <path class="w" d="M40,174 L110,174"/><text x="18" y="178" class="lbl">D</text>
+      <polygon class="box-b" points="110,122 176,138 176,190 110,206"/>
+      <text x="120" y="156" class="lbl-s">0</text>
+      <text x="120" y="180" class="lbl-s">1</text>
+      <text x="135" y="168" class="lbl-b">MUX1</text>
+      <path class="w" d="M40,148 L110,148"/><text x="18" y="152" class="lbl">C</text>
+      <path class="w" d="M40,178 L110,178"/><text x="18" y="182" class="lbl">D</text>
 
       <!-- MUX2 -->
-      <polygon class="box-w" points="275,70 340,85 340,135 275,150"/>
-      <text x="287" y="104" class="lbl-s">0</text>
-      <text x="287" y="128" class="lbl-s">1</text>
-      <text x="300" y="115" class="lbl">MUX2</text>
+      <polygon class="box-w" points="282,70 348,86 348,138 282,154"/>
+      <text x="292" y="104" class="lbl-s">0</text>
+      <text x="292" y="128" class="lbl-s">1</text>
+      <text x="307" y="116" class="lbl">MUX2</text>
 
-      <path class="w" d="M175,60 L225,60 L225,96 L275,96"/>
-      <path class="w" d="M175,160 L225,160 L225,124 L275,124"/>
+      <!-- Inter-stage outputs Z0, Z1 -->
+      <path class="w" d="M176,60 L230,60 L230,96 L282,96"/>
+      <text x="190" y="53" class="lbl-s">Z0</text>
+      <path class="w" d="M176,164 L230,164 L230,128 L282,128"/>
+      <text x="190" y="157" class="lbl-s">Z1</text>
 
-      <!-- Output -->
-      <path class="wb" d="M340,110 L435,110"/>
-      <text x="444" y="114" class="lbl-b">Z</text>
+      <!-- Final output Z -->
+      <path class="wb" d="M348,112 L438,112"/>
+      <text x="446" y="116" class="lbl-b">Z</text>
 
-      <!-- Select lines -->
-      <path class="wr" d="M136,228 L136,194"/>
-      <path class="wr" d="M136,126 L136,94"/>
-      <text x="118" y="244" class="lbl-r">S0 (下位)</text>
+      <!-- Select lines (clean textbook/past-exam style) -->
+      <path class="wr" d="M142,226 L142,198"/>
+      <text x="134" y="242" class="lbl-r">S0</text>
+      <path class="wr" d="M142,115 L142,94"/>
+      <text x="134" y="122" class="lbl-r" style="font-size:10px;">S0</text>
 
-      <path class="wr" d="M300,228 L300,144"/>
-      <text x="282" y="244" class="lbl-r">S1 (上位)</text>
+      <path class="wr" d="M314,226 L314,146"/>
+      <text x="306" y="242" class="lbl-r">S1</text>
 
-      <!-- Common Enable ĒĪ (active-low bubbles into all 3 MUXes) -->
-      <text x="16" y="220" class="lbl-g">ĒĪ (0でON)</text>
-      <path class="wg" d="M84,216 L320,216"/>
-      <circle class="dot" cx="158" cy="216" r="2.8"/>
-      <path class="wg" d="M158,216 L158,193"/>
-      <circle class="gate" cx="158" cy="189" r="3.5"/>
-      <path class="wg" d="M158,131 L158,93"/>
-      <circle class="gate" cx="158" cy="89" r="3.5"/>
-      <path class="wg" d="M320,216 L320,144"/>
-      <circle class="gate" cx="320" cy="140" r="3.5"/>
+      <text x="16" y="258" class="lbl-s">※ ĒĪ 端子がある場合は全MUXの ĒĪ 端子へ共通接続</text>
     `);
   },
 
@@ -893,195 +888,210 @@ window.SwitchStudy.Diagrams = {
   },
 
   mux4Gate() {
-    // Clean vertical rails: S1(76), S̄1(124), S0(168), S̄0(216), ĒĪ->NOT->EI(284)
-    const rx = { S1: 76, S1n: 124, S0: 168, S0n: 216, EI: 284 };
+    // Textbook/Lecture Ex.4.14 style: D, C, B, A on upper-left; S1, S0, ĒĪ -> NOT on lower-left; vertical buses rising to 4 AND gates -> 4-input OR
+    const rx = { S1: 112, S1n: 138, S0: 164, S0n: 190, EI: 216 };
     const chs = [
-      ['A', ['S1n', 'S0n', 'EI'], 62],
-      ['B', ['S1n', 'S0', 'EI'], 112],
-      ['C', ['S1', 'S0n', 'EI'], 162],
-      ['D', ['S1', 'S0', 'EI'], 212]
+      ['D', ['S1', 'S0', 'EI'], 22],
+      ['C', ['S1', 'S0n', 'EI'], 68],
+      ['B', ['S1n', 'S0', 'EI'], 114],
+      ['A', ['S1n', 'S0n', 'EI'], 160]
     ];
     const gates = chs.map(([name, taps, y], idx) => {
-      const orY = 136 + (idx - 1.5) * 9;
+      const orY = 104 + (idx - 1.5) * 9;
       const tapLines = taps.map((t, ti) => {
         const py = y + 10 + ti * 7;
         const cls = t === 'EI' ? 'wg' : 'wr';
-        return `<circle class="dot" cx="${rx[t]}" cy="${py}" r="2.5"/><path class="${cls}" d="M${rx[t]},${py} L342,${py}"/>`;
+        return `<circle class="dot" cx="${rx[t]}" cy="${py}" r="2.4"/><path class="${cls}" d="M${rx[t]},${py} L264,${py}"/>`;
       }).join('');
       return `
-        <text x="14" y="${y + 7}" class="lbl">${name}</text>
-        <path class="w" d="M32,${y + 3} L342,${y + 3}"/>
+        <text x="16" y="${y + 7}" class="lbl">${name}</text>
+        <path class="w" d="M34,${y + 3} L264,${y + 3}"/>
         ${tapLines}
-        ${this._andGate(342, y, 0.9)}
-        <path class="w" d="M373,${y + 14} L428,${y + 14} L428,${orY} L456,${orY}"/>
+        ${this._andGate(264, y, 0.9)}
+        <path class="w" d="M295,${y + 14} L352,${y + 14} L352,${orY} L380,${orY}"/>
       `;
     }).join('');
 
-    return this._svg(550, 265, `
-      <!-- S1 & NOT -> S̄1 -->
-      <text x="68" y="16" class="lbl-r">S1</text>
-      <path class="wr" d="M76,22 L76,248"/>
-      <circle class="dot" cx="76" cy="34" r="2.5"/>
-      <path class="wr" d="M76,34 L90,34"/>
-      ${this._notGate(90, 26, 0.78)}
-      <path class="wr" d="M112,34 L124,34 L124,248"/>
-      <text x="117" y="16" class="lbl-r">S̄1</text>
-
-      <!-- S0 & NOT -> S̄0 -->
-      <text x="160" y="16" class="lbl-r">S0</text>
-      <path class="wr" d="M168,22 L168,248"/>
-      <circle class="dot" cx="168" cy="34" r="2.5"/>
-      <path class="wr" d="M168,34 L182,34"/>
-      ${this._notGate(182, 26, 0.78)}
-      <path class="wr" d="M204,34 L216,34 L216,248"/>
-      <text x="209" y="16" class="lbl-r">S̄0</text>
-
-      <!-- ĒĪ -> NOT -> EI -->
-      <text x="234" y="16" class="lbl-g">ĒĪ</text>
-      <path class="wg" d="M242,22 L242,34 L252,34"/>
-      ${this._notGate(252, 26, 0.78)}
-      <path class="wg" d="M274,34 L284,34 L284,248"/>
-      <text x="278" y="16" class="lbl-g">EI</text>
-
+    return this._svg(475, 315, `
       ${gates}
 
-      ${this._orGate(454, 120)}
-      <path class="wb" d="M490,136 L522,136"/>
-      <text x="528" y="140" class="lbl-b">Z</text>
-      <text x="448" y="168" class="lbl-s">4入力OR</text>
+      <!-- Vertical bus lines rising from bottom-left controls -->
+      <!-- S1 (x=112) & S̄1 (x=138) -->
+      <text x="12" y="218" class="lbl-r">S1</text>
+      <path class="wr" d="M34,214 L112,214 L112,32"/>
+      <circle class="dot" cx="56" cy="214" r="2.4"/>
+      <path class="wr" d="M56,214 L56,232 L68,232"/>
+      ${this._notGate(68, 224, 0.78)}
+      <path class="wr" d="M90,232 L138,232 L138,124"/>
+
+      <!-- S0 (x=164) & S̄0 (x=190) -->
+      <text x="12" y="258" class="lbl-r">S0</text>
+      <path class="wr" d="M34,254 L164,254 L164,39"/>
+      <circle class="dot" cx="56" cy="254" r="2.4"/>
+      <path class="wr" d="M56,254 L56,272 L68,272"/>
+      ${this._notGate(68, 264, 0.78)}
+      <path class="wr" d="M90,272 L190,272 L190,85"/>
+
+      <!-- ĒĪ -> NOT -> EI (x=216) -->
+      <text x="12" y="302" class="lbl-g">ĒĪ</text>
+      <path class="wg" d="M34,298 L68,298"/>
+      ${this._notGate(68, 290, 0.78)}
+      <path class="wg" d="M90,298 L216,298 L216,46"/>
+
+      <!-- Output OR -->
+      ${this._orGate(378, 88)}
+      <path class="wb" d="M414,104 L444,104"/>
+      <text x="450" y="108" class="lbl-b">Z</text>
     `);
   },
 
   mux4bit2ch() {
-    // Clean spaced control rails: S(82), S̄(134), ĒĪ->NOT->EI(202)
+    // Textbook/Lecture Ex.4.15 style: A3,B3..A0,B0 on upper-left; S (with NOT) & ĒĪ (with NOT) at bottom-left
+    const rx = { S: 120, Sn: 152, EI: 184 };
     const bits = [3, 2, 1, 0].map((b, idx) => {
-      const y = 62 + idx * 78;
+      const y = 18 + idx * 72;
       return `
-        <text x="10" y="${y + 12}" class="lbl">A${b}</text>
-        <path class="w" d="M32,${y + 8} L250,${y + 8}"/>
-        <circle class="dot" cx="82" cy="${y + 16}" r="2.5"/><path class="wr" d="M82,${y + 16} L250,${y + 16}"/>
-        <circle class="dot" cx="202" cy="${y + 24}" r="2.5"/><path class="wg" d="M202,${y + 24} L250,${y + 24}"/>
-        ${this._andGate(250, y + 3, 0.8)}
+        <text x="12" y="${y + 11}" class="lbl">A${b}</text>
+        <path class="w" d="M34,${y + 7} L222,${y + 7}"/>
+        <circle class="dot" cx="${rx.S}" cy="${y + 15}" r="2.4"/><path class="wr" d="M${rx.S},${y + 15} L222,${y + 15}"/>
+        <circle class="dot" cx="${rx.EI}" cy="${y + 23}" r="2.4"/><path class="wg" d="M${rx.EI},${y + 23} L222,${y + 23}"/>
+        ${this._andGate(222, y + 2, 0.8)}
 
-        <text x="10" y="${y + 48}" class="lbl">B${b}</text>
-        <path class="w" d="M32,${y + 44} L250,${y + 44}"/>
-        <circle class="dot" cx="134" cy="${y + 52}" r="2.5"/><path class="wr" d="M134,${y + 52} L250,${y + 52}"/>
-        <circle class="dot" cx="202" cy="${y + 60}" r="2.5"/><path class="wg" d="M202,${y + 60} L250,${y + 60}"/>
-        ${this._andGate(250, y + 39, 0.8)}
+        <text x="12" y="${y + 45}" class="lbl">B${b}</text>
+        <path class="w" d="M34,${y + 41} L222,${y + 41}"/>
+        <circle class="dot" cx="${rx.Sn}" cy="${y + 49}" r="2.4"/><path class="wr" d="M${rx.Sn},${y + 49} L222,${y + 49}"/>
+        <circle class="dot" cx="${rx.EI}" cy="${y + 57}" r="2.4"/><path class="wg" d="M${rx.EI},${y + 57} L222,${y + 57}"/>
+        ${this._andGate(222, y + 36, 0.8)}
 
-        <path class="w" d="M278,${y + 16} L322,${y + 16} L322,${y + 28} L350,${y + 28}"/>
-        <path class="w" d="M278,${y + 52} L322,${y + 52} L322,${y + 40} L350,${y + 40}"/>
-        ${this._orGate(348, y + 20, 0.85)}
-        <path class="wb" d="M379,${y + 34} L428,${y + 34}"/>
-        <text x="434" y="${y + 38}" class="lbl-b">Z${b} = (A${b}S + B${b}S̄)EI</text>
+        <path class="w" d="M250,${y + 15} L292,${y + 15} L292,${y + 26} L320,${y + 26}"/>
+        <path class="w" d="M250,${y + 49} L292,${y + 49} L292,${y + 38} L320,${y + 38}"/>
+        ${this._orGate(318, y + 18, 0.85)}
+        <path class="wb" d="M349,${y + 32} L398,${y + 32}"/>
+        <text x="404" y="${y + 36}" class="lbl-b">Z${b} = (A${b}S + B${b}S̄)EI</text>
       `;
     }).join('');
-    return this._svg(575, 385, `
-      <text x="76" y="16" class="lbl-r">S</text>
-      <path class="wr" d="M82,22 L82,368"/>
-      <circle class="dot" cx="82" cy="34" r="2.5"/>
-      <path class="wr" d="M82,34 L98,34"/>
-      ${this._notGate(98, 26, 0.78)}
-      <path class="wr" d="M120,34 L134,34 L134,368"/>
-      <text x="128" y="16" class="lbl-r">S̄</text>
-
-      <text x="154" y="16" class="lbl-g">ĒĪ</text>
-      <path class="wg" d="M162,22 L162,34 L170,34"/>
-      ${this._notGate(170, 26, 0.78)}
-      <path class="wg" d="M192,34 L202,34 L202,368"/>
-      <text x="196" y="16" class="lbl-g">EI</text>
-
+    return this._svg(545, 375, `
       ${bits}
+
+      <!-- Bottom-left controls: S -> NOT -> S̄, ĒĪ -> NOT -> EI -->
+      <text x="14" y="320" class="lbl-r">S</text>
+      <path class="wr" d="M34,316 L120,316 L120,33"/>
+      <circle class="dot" cx="56" cy="316" r="2.4"/>
+      <path class="wr" d="M56,316 L56,334 L68,334"/>
+      ${this._notGate(68, 326, 0.78)}
+      <path class="wr" d="M90,334 L152,334 L152,67"/>
+
+      <text x="12" y="362" class="lbl-g">ĒĪ</text>
+      <path class="wg" d="M34,358 L68,358"/>
+      ${this._notGate(68, 350, 0.78)}
+      <path class="wg" d="M90,358 L184,358 L184,41"/>
     `);
   },
 
   demux2bit4ch() {
-    // Clean spaced rails: D1(24), D0(54), S1(92), S̄1(140), S0(184), S̄0(232), ĒĪ->NOT->EI(298)
-    const rx = { D1: 24, D0: 54, S1: 92, S1n: 140, S0: 184, S0n: 232, EI: 298 };
+    // Textbook/Lecture Ex.4.16 style: D1, D0 top-left; S1, S0 mid-left; ĒĪ bottom-left; Z31..Z00 top-to-bottom on right
+    const rx = { D1: 112, D0: 136, S1: 162, S1n: 186, S0: 210, S0n: 234, EI: 258 };
     const chs = [
-      ['Z01', 'D1·S̄1S̄0·EI', ['D1', 'S1n', 'S0n', 'EI']],
-      ['Z00', 'D0·S̄1S̄0·EI', ['D0', 'S1n', 'S0n', 'EI']],
-      ['Z11', 'D1·S̄1S0·EI', ['D1', 'S1n', 'S0', 'EI']],
-      ['Z10', 'D0·S̄1S0·EI', ['D0', 'S1n', 'S0', 'EI']],
+      ['Z31', 'D1·S1S0·EI', ['D1', 'S1', 'S0', 'EI']],
+      ['Z30', 'D0·S1S0·EI', ['D0', 'S1', 'S0', 'EI']],
       ['Z21', 'D1·S1S̄0·EI', ['D1', 'S1', 'S0n', 'EI']],
       ['Z20', 'D0·S1S̄0·EI', ['D0', 'S1', 'S0n', 'EI']],
-      ['Z31', 'D1·S1S0·EI', ['D1', 'S1', 'S0', 'EI']],
-      ['Z30', 'D0·S1S0·EI', ['D0', 'S1', 'S0', 'EI']]
+      ['Z11', 'D1·S̄1S0·EI', ['D1', 'S1n', 'S0', 'EI']],
+      ['Z10', 'D0·S̄1S0·EI', ['D0', 'S1n', 'S0', 'EI']],
+      ['Z01', 'D1·S̄1S̄0·EI', ['D1', 'S1n', 'S0n', 'EI']],
+      ['Z00', 'D0·S̄1S̄0·EI', ['D0', 'S1n', 'S0n', 'EI']]
     ];
     const gates = chs.map(([out, expr, taps], idx) => {
-      const y = 58 + idx * 38;
+      const y = 18 + idx * 36;
       const lines = taps.map((t, ti) => {
         const py = y + 3 + ti * 7;
         const cls = t === 'EI' ? 'wg' : (t.startsWith('S') ? 'wr' : 'w');
-        return `<circle class="dot" cx="${rx[t]}" cy="${py}" r="2.4"/><path class="${cls}" d="M${rx[t]},${py} L350,${py}"/>`;
+        return `<circle class="dot" cx="${rx[t]}" cy="${py}" r="2.3"/><path class="${cls}" d="M${rx[t]},${py} L302,${py}"/>`;
       }).join('');
       return `
         ${lines}
-        ${this._andGate(350, y, 0.85)}
-        <path class="wb" d="M380,${y + 14} L424,${y + 14}"/>
-        <text x="430" y="${y + 18}" class="lbl-b">${out} = ${expr}</text>
+        ${this._andGate(302, y, 0.85)}
+        <path class="wb" d="M332,${y + 14} L374,${y + 14}"/>
+        <text x="380" y="${y + 18}" class="lbl-b">${out} = ${expr}</text>
       `;
     }).join('');
-    return this._svg(585, 375, `
-      <text x="16" y="16" class="lbl">D1</text><path class="w" d="M24,22 L24,358"/>
-      <text x="46" y="16" class="lbl">D0</text><path class="w" d="M54,22 L54,358"/>
-
-      <text x="84" y="16" class="lbl-r">S1</text><path class="wr" d="M92,22 L92,358"/>
-      <circle class="dot" cx="92" cy="34" r="2.4"/><path class="wr" d="M92,34 L106,34"/>
-      ${this._notGate(106, 26, 0.78)}<path class="wr" d="M128,34 L140,34 L140,358"/><text x="133" y="16" class="lbl-r">S̄1</text>
-
-      <text x="176" y="16" class="lbl-r">S0</text><path class="wr" d="M184,22 L184,358"/>
-      <circle class="dot" cx="184" cy="34" r="2.4"/><path class="wr" d="M184,34 L198,34"/>
-      ${this._notGate(198, 26, 0.78)}<path class="wr" d="M220,34 L232,34 L232,358"/><text x="225" y="16" class="lbl-r">S̄0</text>
-
-      <text x="250" y="16" class="lbl-g">ĒĪ</text><path class="wg" d="M258,22 L258,34 L266,34"/>
-      ${this._notGate(266, 26, 0.78)}<path class="wg" d="M288,34 L298,34 L298,358"/><text x="292" y="16" class="lbl-g">EI</text>
+    return this._svg(535, 395, `
+      <!-- Top-left data inputs D1, D0 -->
+      <text x="12" y="25" class="lbl">D1</text><path class="w" d="M34,21 L112,21 L112,273"/>
+      <text x="12" y="61" class="lbl">D0</text><path class="w" d="M34,57 L136,57 L136,273"/>
 
       ${gates}
+
+      <!-- Bottom-left control inputs S1, S0, ĒĪ (Lecture Ex.4.16 layout) -->
+      <text x="12" y="312" class="lbl-r">S1</text>
+      <path class="wr" d="M34,308 L162,308 L162,28"/>
+      <circle class="dot" cx="56" cy="308" r="2.3"/>
+      <path class="wr" d="M56,308 L56,326 L68,326"/>
+      ${this._notGate(68, 318, 0.78)}
+      <path class="wr" d="M90,326 L186,326 L186,172"/>
+
+      <text x="12" y="348" class="lbl-r">S0</text>
+      <path class="wr" d="M34,344 L210,344 L210,35"/>
+      <circle class="dot" cx="56" cy="344" r="2.3"/>
+      <path class="wr" d="M56,344 L56,362 L68,362"/>
+      ${this._notGate(68, 354, 0.78)}
+      <path class="wr" d="M90,362 L234,362 L234,107"/>
+
+      <text x="12" y="386" class="lbl-g">ĒĪ</text>
+      <path class="wg" d="M34,382 L68,382"/>
+      ${this._notGate(68, 374, 0.78)}
+      <path class="wg" d="M90,382 L258,382 L258,42"/>
     `);
   },
 
   demux4bit2ch() {
-    // Clean spaced rails: D3(24), D2(52), D1(80), D0(108), S(148), S̄(198), ĒĪ->NOT->EI(264)
-    const rx = { D3: 24, D2: 52, D1: 80, D0: 108, S: 148, Sn: 198, EI: 264 };
+    // Assignment 5-2 official answer style: D3..D0 upper-left; S & ĒĪ bottom-left; Z13..Z10, Z03..Z00 top-to-bottom on right
+    const rx = { D3: 98, D2: 118, D1: 138, D0: 158, S: 184, Sn: 210, EI: 236 };
     const specs = [
-      ['Z03', 'D3·S̄·EI', ['D3', 'Sn', 'EI']],
-      ['Z02', 'D2·S̄·EI', ['D2', 'Sn', 'EI']],
-      ['Z01', 'D1·S̄·EI', ['D1', 'Sn', 'EI']],
-      ['Z00', 'D0·S̄·EI', ['D0', 'Sn', 'EI']],
       ['Z13', 'D3·S·EI', ['D3', 'S', 'EI']],
       ['Z12', 'D2·S·EI', ['D2', 'S', 'EI']],
       ['Z11', 'D1·S·EI', ['D1', 'S', 'EI']],
-      ['Z10', 'D0·S·EI', ['D0', 'S', 'EI']]
+      ['Z10', 'D0·S·EI', ['D0', 'S', 'EI']],
+      ['Z03', 'D3·S̄·EI', ['D3', 'Sn', 'EI']],
+      ['Z02', 'D2·S̄·EI', ['D2', 'Sn', 'EI']],
+      ['Z01', 'D1·S̄·EI', ['D1', 'Sn', 'EI']],
+      ['Z00', 'D0·S̄·EI', ['D0', 'Sn', 'EI']]
     ];
     const gates = specs.map(([out, expr, taps], idx) => {
-      const y = 58 + idx * 36;
+      const y = 18 + idx * 36;
       const lines = taps.map((t, ti) => {
         const py = y + 4 + ti * 9;
         const cls = t === 'EI' ? 'wg' : (t.startsWith('S') ? 'wr' : 'w');
-        return `<circle class="dot" cx="${rx[t]}" cy="${py}" r="2.4"/><path class="${cls}" d="M${rx[t]},${py} L318,${py}"/>`;
+        return `<circle class="dot" cx="${rx[t]}" cy="${py}" r="2.3"/><path class="${cls}" d="M${rx[t]},${py} L282,${py}"/>`;
       }).join('');
       return `
         ${lines}
-        ${this._andGate(318, y, 0.85)}
-        <path class="wb" d="M348,${y + 14} L394,${y + 14}"/>
-        <text x="400" y="${y + 18}" class="lbl-b">${out} = ${expr}</text>
+        ${this._andGate(282, y, 0.85)}
+        <path class="wb" d="M312,${y + 14} L356,${y + 14}"/>
+        <text x="362" y="${y + 18}" class="lbl-b">${out} = ${expr}</text>
       `;
     }).join('');
-    return this._svg(535, 360, `
-      <text x="16" y="16" class="lbl">D3</text><path class="w" d="M24,22 L24,344"/>
-      <text x="44" y="16" class="lbl">D2</text><path class="w" d="M52,22 L52,344"/>
-      <text x="72" y="16" class="lbl">D1</text><path class="w" d="M80,22 L80,344"/>
-      <text x="100" y="16" class="lbl">D0</text><path class="w" d="M108,22 L108,344"/>
-
-      <text x="142" y="16" class="lbl-r">S</text><path class="wr" d="M148,22 L148,344"/>
-      <circle class="dot" cx="148" cy="34" r="2.4"/><path class="wr" d="M148,34 L164,34"/>
-      ${this._notGate(164, 26, 0.78)}<path class="wr" d="M186,34 L198,34 L198,344"/><text x="192" y="16" class="lbl-r">S̄</text>
-
-      <text x="216" y="16" class="lbl-g">ĒĪ</text><path class="wg" d="M224,22 L224,34 L232,34"/>
-      ${this._notGate(232, 26, 0.78)}<path class="wg" d="M254,34 L264,34 L264,344"/><text x="258" y="16" class="lbl-g">EI</text>
+    return this._svg(495, 372, `
+      <!-- Upper-left data inputs D3..D0 -->
+      <text x="12" y="26" class="lbl">D3</text><path class="w" d="M34,22 L98,22 L98,166"/>
+      <text x="12" y="62" class="lbl">D2</text><path class="w" d="M34,58 L118,58 L118,202"/>
+      <text x="12" y="98" class="lbl">D1</text><path class="w" d="M34,94 L138,94 L138,238"/>
+      <text x="12" y="134" class="lbl">D0</text><path class="w" d="M34,130 L158,130 L158,274"/>
 
       ${gates}
+
+      <!-- Bottom-left control inputs S & ĒĪ (Assignment 5-2 official layout) -->
+      <text x="14" y="318" class="lbl-r">S</text>
+      <path class="wr" d="M34,314 L184,314 L184,31"/>
+      <circle class="dot" cx="56" cy="314" r="2.3"/>
+      <path class="wr" d="M56,314 L56,332 L68,332"/>
+      ${this._notGate(68, 324, 0.78)}
+      <path class="wr" d="M90,332 L210,332 L210,175"/>
+
+      <text x="12" y="360" class="lbl-g">ĒĪ</text>
+      <path class="wg" d="M34,356 L68,356"/>
+      ${this._notGate(68, 348, 0.78)}
+      <path class="wg" d="M90,356 L236,356 L236,40"/>
     `);
   },
 
