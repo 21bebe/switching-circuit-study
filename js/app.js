@@ -31,6 +31,9 @@
     if (S.Assignments) {
       S.Assignments.forEach((a) => ids.push('done-' + a.id));
     }
+    if (S.GapTopics && S.GapTopics.items) {
+      S.GapTopics.items.forEach((g) => ids.push('done-' + g.problem.id));
+    }
     return ids;
   }
 
@@ -83,6 +86,7 @@
         <p>教科書（3.5・4.3〜4.7・5.1・5.3〜5.4）・第1〜7回講義資料・演習課題・過去問（山田）を1つに統合。回路図・真理値表・論理式の対応と「なぜその回路が必要か」をスマホでもPCでも一気に確認できます。</p>
         <div class="hero-actions">
           <a href="#focus" class="btn btn-warn">★ 重大出題フォーカス総まとめ</a>
+          <a href="#gaps" class="btn btn-warn">★ 課題・過去問の未網羅（穴場9選）</a>
           <a href="#assignments" class="btn btn-primary">演習課題 全12問（問題＋解答）</a>
           <a href="#basics" class="btn btn-ok">ゼロからの基本の解き方</a>
           <a href="#past-exam" class="btn btn-primary">過去問（山田）を解く</a>
@@ -674,6 +678,126 @@
     });
   }
 
+  /* ---------- Uncovered Gap Topics View (#gaps) ---------- */
+  const gapState = { filter: 'all' };
+
+  function renderGaps(mainEl) {
+    const gt = S.GapTopics;
+    if (!gt) return renderHome(mainEl);
+
+    const all = gt.items;
+    const doneTotal = all.filter((g) => progress.checks['done-' + g.problem.id]).length;
+    const critCount = all.filter((g) => g.severity === 'critical').length;
+    const partCount = all.filter((g) => g.severity === 'partial').length;
+
+    const filtered = all.filter((g) => {
+      if (gapState.filter === 'all') return true;
+      if (gapState.filter === 'todo') return !progress.checks['done-' + g.problem.id];
+      return g.severity === gapState.filter;
+    });
+
+    const cardsHtml = filtered.length
+      ? filtered.map((g) => {
+          const p = g.problem;
+          const done = !!progress.checks['done-' + p.id];
+          return `
+            <section class="focus-card ${done ? 'is-done' : ''}" id="${g.id}">
+              <div class="focus-card-head">
+                <div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;">
+                  <span class="tag tag-warn">${g.num}</span>
+                  <span class="tag ${g.severity === 'critical' ? 'tag-warn' : 'tag-blue'}">${g.severityLabel}</span>
+                  <span class="tag">${g.sectionRef}</span>
+                </div>
+                <a href="${g.unitLink}" class="btn btn-sm">単元詳細（${g.unitLabel}）→</a>
+              </div>
+
+              <h2 class="focus-card-title">${g.title}</h2>
+
+              <div class="focus-why-box">
+                <div class="focus-why-label">出題状況（なぜ盲点になりやすいか）</div>
+                <div>${g.statusText}</div>
+              </div>
+
+              <div class="focus-subhead">要点まとめ＆完全回路図・チャート</div>
+              <div>${g.summaryHtml}</div>
+
+              <div class="focus-problem-box">
+                <div class="exam-problem-head" style="margin-bottom:8px;">
+                  <div>
+                    <span class="tag tag-warn">穴埋め予想問題</span>
+                    <span class="tag">${p.badge}</span>
+                  </div>
+                  <label style="display:inline-flex;align-items:center;gap:6px;font-size:13px;cursor:pointer;font-weight:700;color:${done ? 'var(--ok)' : 'var(--ink-muted)'};">
+                    <input type="checkbox" data-check-id="done-${p.id}" ${done ? 'checked' : ''} style="width:16px;height:16px;accent-color:var(--ok);">
+                    潰した！
+                  </label>
+                </div>
+                <h3 style="margin:4px 0 10px;font-size:16px;">${p.title}</h3>
+                <div class="exam-q-box" style="background:var(--bg-surface);">${p.question}</div>
+                <div class="reveal-controls">
+                  <button class="btn btn-sm" data-toggle-panel="hint-${p.id}">ヒントを見る</button>
+                  <button class="btn btn-sm btn-primary" data-toggle-panel="ans-${p.id}">解答・解説を表示</button>
+                </div>
+                <div id="hint-${p.id}" class="reveal-panel hint-panel"><strong>解法のヒント：</strong>${p.hint}</div>
+                <div id="ans-${p.id}" class="reveal-panel ans-panel">${p.answer}</div>
+              </div>
+            </section>
+          `;
+        }).join('')
+      : '<div class="callout callout-ok"><div class="callout-title">すべての未網羅トピック（9大盲点）を潰しました！</div>課題・過去問と合わせて試験範囲の穴はゼロです！</div>';
+
+    mainEl.innerHTML = `
+      <div class="page-header">
+        <div class="page-meta">
+          <span class="tag tag-warn">課題＋過去問の穴埋め特化</span>
+          <span class="tag tag-ok">クリア ${doneTotal} / ${all.length}</span>
+        </div>
+        <h1>${gt.meta.title}</h1>
+        <p>${gt.meta.subtitle}</p>
+      </div>
+
+      <details class="focus-collapsible" open>
+        <summary>試験範囲カバレッジ早見表（過去問・課題で抜けていた箇所一覧）</summary>
+        ${gt.coverageTableHtml}
+      </details>
+
+      <div class="focus-summary-bar">
+        <div class="tabs" style="margin:0;">
+          <button class="tab-btn ${gapState.filter === 'all' ? 'active' : ''}" data-g-f="all">すべて (${all.length})</button>
+          <button class="tab-btn ${gapState.filter === 'critical' ? 'active' : ''}" data-g-f="critical">完全未出題・最優先 (${critCount})</button>
+          <button class="tab-btn ${gapState.filter === 'partial' ? 'active' : ''}" data-g-f="partial">一部未出題・補強 (${partCount})</button>
+          <button class="tab-btn ${gapState.filter === 'todo' ? 'active' : ''}" data-g-f="todo">未クリアのみ (${all.length - doneTotal})</button>
+        </div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;">
+          <button class="btn btn-sm" id="expand-all-ans">全解答を開く</button>
+          <button class="btn btn-sm" id="collapse-all-ans">すべて閉じる</button>
+        </div>
+      </div>
+
+      ${cardsHtml}
+
+      <div class="unit-pager">
+        <a href="#assignments" class="btn">← 演習課題 全12問</a>
+        <a href="#past-exam" class="btn btn-warn">過去問（山田）へ →</a>
+      </div>
+    `;
+
+    bindRevealAndChecks(mainEl);
+    mainEl.querySelectorAll('[data-g-f]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        gapState.filter = btn.dataset.gF;
+        renderGaps(mainEl);
+      });
+    });
+    mainEl.querySelectorAll('.focus-problem-box input[data-check-id]').forEach((cb) => {
+      cb.addEventListener('change', () => {
+        const card = cb.closest('.focus-card');
+        if (card) card.classList.toggle('is-done', cb.checked);
+        if (gapState.filter === 'todo') renderGaps(mainEl);
+      });
+    });
+  }
+
   const openPanels = new Set();
 
   function bindRevealAndChecks(mainEl) {
@@ -862,6 +986,14 @@
         }
       });
     }
+    if (S.GapTopics && S.GapTopics.items) {
+      S.GapTopics.items.forEach((g) => {
+        const text = `${g.num} ${g.title} ${strip(g.summaryHtml)} ${strip(g.problem.question)}`;
+        if (text.toLowerCase().includes(q)) {
+          results.push({ href: '#gaps', tag: `未網羅 ${g.num}`, title: g.title, snippet: g.statusText });
+        }
+      });
+    }
     S.Flashcards.forEach((c) => {
       if (`${c.q} ${c.a} ${c.unit}`.toLowerCase().includes(q)) {
         results.push({ href: '#flashcards', tag: '暗記カード', title: c.q, snippet: c.a.slice(0, 110) + '…' });
@@ -932,6 +1064,7 @@
 
     if (hash === 'home' || hash === '') renderHome(mainEl);
     else if (hash === 'focus') renderFocus(mainEl);
+    else if (hash === 'gaps') renderGaps(mainEl);
     else if (hash === 'assignments') renderAssignments(mainEl);
     else if (hash === 'basics') renderBasicsPage(mainEl);
     else if (hash.startsWith('unit-')) renderUnit(mainEl, hash);
