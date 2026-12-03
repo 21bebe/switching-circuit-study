@@ -76,6 +76,16 @@ window.SwitchStudy.PastExam = {
       unitLabel: '4.5 比較器',
       question: `
         <p>1ビット比較器を用いて、2ビット比較器を設計することを考える。2ビットデータを <span class="formula">A = (A<sub>1</sub>A<sub>0</sub>)<sub>2</sub>, B = (B<sub>1</sub>B<sub>0</sub>)<sub>2</sub></span> とし、出力は <span class="formula">A&gt;B</span> のとき Z<sub>0</sub>=1、<span class="formula">A=B</span> のとき Z<sub>1</sub>=1、<span class="formula">A&lt;B</span> のとき Z<sub>2</sub>=1 とする。上位1ビット比較器の出力を Z<sub>10</sub>(A<sub>1</sub>&gt;B<sub>1</sub>), Z<sub>11</sub>(A<sub>1</sub>=B<sub>1</sub>), Z<sub>12</sub>(A<sub>1</sub>&lt;B<sub>1</sub>)、下位を Z<sub>00</sub>, Z<sub>01</sub>, Z<sub>02</sub> とする。</p>
+        <div class="table-wrap"><table class="logic-table">
+          <thead><tr><th>A<sub>1</sub>, B<sub>1</sub></th><th>A<sub>0</sub>, B<sub>0</sub></th><th>Z<sub>0</sub> (A&gt;B)</th><th>Z<sub>1</sub> (A=B)</th><th>Z<sub>2</sub> (A&lt;B)</th></tr></thead>
+          <tbody>
+            <tr><td>A<sub>1</sub> &gt; B<sub>1</sub></td><td>×</td><td>　</td><td>　</td><td>　</td></tr>
+            <tr><td>A<sub>1</sub> &lt; B<sub>1</sub></td><td>×</td><td>　</td><td>　</td><td>　</td></tr>
+            <tr><td>A<sub>1</sub> = B<sub>1</sub></td><td>A<sub>0</sub> &gt; B<sub>0</sub></td><td>　</td><td>　</td><td>　</td></tr>
+            <tr><td>A<sub>1</sub> = B<sub>1</sub></td><td>A<sub>0</sub> = B<sub>0</sub></td><td>　</td><td>　</td><td>　</td></tr>
+            <tr><td>A<sub>1</sub> = B<sub>1</sub></td><td>A<sub>0</sub> &lt; B<sub>0</sub></td><td>　</td><td>　</td><td>　</td></tr>
+          </tbody>
+        </table></div>
         <ul>
           <li><strong>(1)</strong> Function Table の空欄に H か L かを埋め、完成させなさい。</li>
           <li><strong>(2)</strong> Z<sub>10</sub>, Z<sub>11</sub>, Z<sub>12</sub>, Z<sub>00</sub>, Z<sub>01</sub>, Z<sub>02</sub> を用いて、2ビット比較器の出力 Z<sub>0</sub>, Z<sub>1</sub>, Z<sub>2</sub> を表しなさい。</li>
@@ -148,6 +158,19 @@ window.SwitchStudy.PastExam = {
       unitLabel: '4.6 符号変換',
       question: `
         <p>3ビットの2進-グレイ符号変換回路を設計する（入力 C, B, A → 出力 G<sub>2</sub>, G<sub>1</sub>, G<sub>0</sub>）。</p>
+        <div class="table-wrap"><table class="logic-table">
+          <thead><tr><th>10進</th><th>C</th><th>B</th><th>A</th><th class="col-sep">G<sub>2</sub></th><th>G<sub>1</sub></th><th>G<sub>0</sub></th></tr></thead>
+          <tbody>
+            <tr><td>0</td><td>0</td><td>0</td><td>0</td><td class="col-sep">0</td><td>0</td><td>0</td></tr>
+            <tr><td>1</td><td>0</td><td>0</td><td>1</td><td class="col-sep">0</td><td>0</td><td>1</td></tr>
+            <tr><td>2</td><td>0</td><td>1</td><td>0</td><td class="col-sep">0</td><td>1</td><td>1</td></tr>
+            <tr><td>3</td><td>0</td><td>1</td><td>1</td><td class="col-sep">0</td><td>1</td><td>0</td></tr>
+            <tr><td>4</td><td>1</td><td>0</td><td>0</td><td class="col-sep">1</td><td>1</td><td>0</td></tr>
+            <tr><td>5</td><td>1</td><td>0</td><td>1</td><td class="col-sep">1</td><td>1</td><td>1</td></tr>
+            <tr><td>6</td><td>1</td><td>1</td><td>0</td><td class="col-sep">1</td><td>0</td><td>1</td></tr>
+            <tr><td>7</td><td>1</td><td>1</td><td>1</td><td class="col-sep">1</td><td>0</td><td>0</td></tr>
+          </tbody>
+        </table></div>
         <ul>
           <li><strong>(1)</strong> 真理値表から加法標準形で G<sub>0</sub>, G<sub>1</sub>, G<sub>2</sub> を求めなさい。</li>
           <li><strong>(2)</strong> 簡単化して G<sub>0</sub>, G<sub>1</sub>, G<sub>2</sub> を表しなさい。</li>
@@ -183,6 +206,16 @@ window.SwitchStudy.PastExam = {
       question: `
         <p>マルチプレクサに関する、以下の設問に答えなさい。</p>
         <p><strong>(1)</strong> 入力 A, B, C, D、出力 Z の1ビット4チャネルマルチプレクサを考える。セレクト (S<sub>1</sub>S<sub>0</sub>)<sub>2</sub> が 00 のときは A、01 のときは B、10 のときは C、11 のときは D を選択して出力する。</p>
+        <div class="table-wrap"><table class="logic-table">
+          <thead><tr><th>${_ov('EI')}</th><th>S<sub>1</sub></th><th>S<sub>0</sub></th><th>D</th><th>C</th><th>B</th><th>A</th><th class="col-sep">Z</th></tr></thead>
+          <tbody>
+            <tr><td class="mono-cell">1</td><td>　</td><td>　</td><td>　</td><td>　</td><td>　</td><td>　</td><td class="mono-cell col-sep">0</td></tr>
+            <tr><td class="mono-cell">0</td><td class="mono-cell">0</td><td class="mono-cell">0</td><td>　</td><td>　</td><td>　</td><td>　</td><td class="mono-cell col-sep">d<sub>0</sub></td></tr>
+            <tr><td class="mono-cell">0</td><td class="mono-cell">0</td><td class="mono-cell">1</td><td>　</td><td>　</td><td>　</td><td>　</td><td class="mono-cell col-sep">d<sub>1</sub></td></tr>
+            <tr><td class="mono-cell">0</td><td class="mono-cell">1</td><td class="mono-cell">0</td><td>　</td><td>　</td><td>　</td><td>　</td><td class="mono-cell col-sep">d<sub>2</sub></td></tr>
+            <tr><td class="mono-cell">0</td><td class="mono-cell">1</td><td class="mono-cell">1</td><td>　</td><td>　</td><td>　</td><td>　</td><td class="mono-cell col-sep">d<sub>3</sub></td></tr>
+          </tbody>
+        </table></div>
         <ul>
           <li><strong>(a)</strong> 真理値表の空欄に × または d<sub>0</sub>, d<sub>1</sub>, d<sub>2</sub>, d<sub>3</sub> を埋め、完成させなさい（イネーブル ${_ov('EI')} 付き）。</li>
           <li><strong>(b)</strong> A, B, C, D, S<sub>0</sub>, S<sub>1</sub>, EI を用いて論理関数 Z を表しなさい。</li>
@@ -218,6 +251,19 @@ window.SwitchStudy.PastExam = {
       unitLabel: '5.4 入力方程式',
       question: `
         <p>JK-FFの入力方程式を求めることを考える。</p>
+        <div class="table-wrap"><table class="logic-table">
+          <thead><tr><th>g<sub>1</sub></th><th>g<sub>2</sub></th><th>Q</th><th class="col-sep">Q<sup>+</sup></th><th class="col-sep">J</th><th>K</th></tr></thead>
+          <tbody>
+            <tr><td class="mono-cell">0</td><td class="mono-cell">0</td><td class="mono-cell">0</td><td class="col-sep">　</td><td class="col-sep">　</td><td>　</td></tr>
+            <tr><td class="mono-cell">0</td><td class="mono-cell">0</td><td class="mono-cell">1</td><td class="col-sep">　</td><td class="col-sep">　</td><td>　</td></tr>
+            <tr><td class="mono-cell">0</td><td class="mono-cell">1</td><td class="mono-cell">0</td><td class="col-sep">　</td><td class="col-sep">　</td><td>　</td></tr>
+            <tr><td class="mono-cell">0</td><td class="mono-cell">1</td><td class="mono-cell">1</td><td class="col-sep">　</td><td class="col-sep">　</td><td>　</td></tr>
+            <tr><td class="mono-cell">1</td><td class="mono-cell">0</td><td class="mono-cell">0</td><td class="col-sep">　</td><td class="col-sep">　</td><td>　</td></tr>
+            <tr><td class="mono-cell">1</td><td class="mono-cell">0</td><td class="mono-cell">1</td><td class="col-sep">　</td><td class="col-sep">　</td><td>　</td></tr>
+            <tr><td class="mono-cell">1</td><td class="mono-cell">1</td><td class="mono-cell">0</td><td class="col-sep">　</td><td class="col-sep">　</td><td>　</td></tr>
+            <tr><td class="mono-cell">1</td><td class="mono-cell">1</td><td class="mono-cell">1</td><td class="col-sep">　</td><td class="col-sep">　</td><td>　</td></tr>
+          </tbody>
+        </table></div>
         <ul>
           <li><strong>(1)</strong> 応用方程式の式を書きなさい。</li>
           <li><strong>(2)</strong> (1)であらわした応用方程式を満たすように、表の Q<sup>+</sup> の欄を埋めなさい。</li>
