@@ -552,8 +552,7 @@ window.SwitchStudy = window.SwitchStudy || {};
         <div class="formula-block">
           <strong>S = g<sub>2</sub>${ov('Q')} = D${ov('Q')},　　R = ${ov('g<sub>1</sub>')}Q = ${ov('D')}Q</strong>
         </div>
-        <p style="font-size:13.5px;color:var(--ink-secondary);">※ クロック入力 Cp を含めると、3入力ANDゲート2個を用いて <span class="formula">S = D·Cp·${ov('Q')}</span>、<span class="formula">R = ${ov('D')}·Cp·Q</span> の形（教科書 図5.19）になります。</p>
-        <div class="diagram-box">${D.srToD()}<div class="diagram-caption">SR-FF による D-FF の構成（図5.19：S = D·Cp·Q̄, R = D̄·Cp·Q）</div></div>
+        <div class="diagram-box">${D.srToD()}<div class="diagram-caption">SR-FF による D-FF の構成（S = DQ̄, R = D̄Q）</div></div>
       `
     },
     {

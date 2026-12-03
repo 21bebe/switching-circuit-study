@@ -1409,74 +1409,64 @@ window.SwitchStudy.Diagrams = {
   },
 
   srToD() {
-    return this._svg(460, 185, `
-      <!-- Inputs D and Cp -->
+    return this._svg(450, 180, `
+      <!-- Input D -->
       <text x="14" y="54" class="lbl">D</text>
-      <text x="8" y="138" class="lbl-r">Cp</text>
 
       <!-- D line to upper AND & NOT -> lower AND -->
-      <path class="w" d="M32,50 L146,50"/>
+      <path class="w" d="M32,50 L144,50"/>
       <circle class="dot" cx="56" cy="50" r="3"/>
       <path class="w" d="M56,50 L56,74"/>
-      <!-- NOT gate pointing down -->
       <g transform="translate(65,74) rotate(90) scale(0.85)">
         <polygon class="gate" points="0,0 20,10 0,20"/>
         <circle class="gate" cx="23.5" cy="10" r="3.5"/>
       </g>
-      <path class="w" d="M56,97 L56,122 L146,122"/>
+      <path class="w" d="M56,97 L56,120 L144,120"/>
 
-      <!-- Cp line to both AND gates -->
-      <path class="wr" d="M32,134 L146,134"/>
-      <circle class="dot" cx="98" cy="134" r="3"/>
-      <path class="wr" d="M98,134 L98,62 L146,62"/>
-
-      <!-- 3-input AND gates (S = D·Cp·Q̄, R = D̄·Cp·Q) -->
-      ${this._andGate(146, 40)}
-      ${this._andGate(146, 114)}
+      <!-- 2-input AND gates (S = D·Q̄, R = D̄·Q) -->
+      ${this._andGate(144, 40)}
+      ${this._andGate(144, 112)}
 
       <!-- SR-FF -->
-      <rect class="box-b" x="242" y="34" width="96" height="114"/>
-      <text x="266" y="96" class="lbl-b">SR-FF</text>
-      <text x="250" y="60" class="lbl-s">S</text>
-      <text x="250" y="134" class="lbl-s">R</text>
-      <text x="320" y="60" class="lbl-s">Q</text>
-      <text x="318" y="134" class="lbl-s">Q̄</text>
+      <rect class="box-b" x="238" y="34" width="96" height="110"/>
+      <text x="262" y="94" class="lbl-b">SR-FF</text>
+      <text x="246" y="60" class="lbl-s">S</text>
+      <text x="246" y="132" class="lbl-s">R</text>
+      <text x="316" y="60" class="lbl-s">Q</text>
+      <text x="314" y="132" class="lbl-s">Q̄</text>
 
       <!-- AND outputs to S, R -->
-      <path class="w" d="M180,56 L242,56"/><text x="188" y="48" class="lbl-s">S=DQ̄</text>
-      <path class="w" d="M180,130 L242,130"/><text x="188" y="122" class="lbl-s">R=D̄Q</text>
+      <path class="w" d="M178,56 L238,56"/><text x="184" y="48" class="lbl-s">S=DQ̄</text>
+      <path class="w" d="M178,128 L238,128"/><text x="184" y="120" class="lbl-s">R=D̄Q</text>
 
       <!-- Q and Q̄ outputs -->
-      <path class="wb" d="M338,56 L408,56"/><text x="414" y="60" class="lbl-b">Q⁺</text>
-      <path class="wb" d="M338,130 L408,130"/><text x="414" y="134" class="lbl-b">Q̄⁺</text>
+      <path class="wb" d="M334,56 L400,56"/><text x="406" y="60" class="lbl-b">Q</text>
+      <path class="wb" d="M334,128 L400,128"/><text x="406" y="132" class="lbl-b">Q̄</text>
 
-      <!-- Feedback: Q -> lower AND (bottom input), Q̄ -> upper AND (top input) -->
-      <circle class="dot" cx="364" cy="56" r="3"/>
-      <path class="wg" d="M364,56 L364,166 L118,166 L118,142 L146,142"/>
-      <circle class="dot" cx="382" cy="130" r="3"/>
-      <path class="wb" d="M382,130 L382,18 L118,18 L118,44 L146,44"/>
+      <!-- Feedback: Q -> lower AND, Q̄ -> upper AND -->
+      <circle class="dot" cx="358" cy="56" r="3"/>
+      <path class="wg" d="M358,56 L358,162 L114,162 L114,136 L144,136"/>
+      <circle class="dot" cx="376" cy="128" r="3"/>
+      <path class="wb" d="M376,128 L376,18 L114,18 L114,62 L144,62"/>
     `);
   },
 
   jkToD() {
-    return this._svg(390, 145, `
+    return this._svg(380, 130, `
       <text x="16" y="44" class="lbl">D</text>
-      <path class="w" d="M34,40 L180,40"/>
+      <path class="w" d="M34,40 L175,40"/>
       <circle class="dot" cx="68" cy="40" r="3"/>
-      <path class="w" d="M68,40 L68,108 L95,108"/>
-      ${this._notGate(95, 98, 0.9)}
-      <path class="w" d="M120,107 L180,107"/>
+      <path class="w" d="M68,40 L68,94 L95,94"/>
+      ${this._notGate(95, 84, 0.9)}
+      <path class="w" d="M120,93 L175,93"/>
       <text x="132" y="34" class="lbl-s">J=D</text>
-      <text x="132" y="100" class="lbl-s">K=D̄</text>
-      <text x="10" y="78" class="lbl-r">Cp</text>
-      <path class="wr" d="M34,74 L180,74"/>
-      <rect class="box-b" x="180" y="22" width="96" height="104"/>
-      <text x="205" y="78" class="lbl-b">JK-FF</text>
-      <text x="187" y="44" class="lbl-s">J</text>
-      <text x="187" y="78" class="lbl-s">Cp</text>
-      <text x="187" y="110" class="lbl-s">K</text>
-      <path class="wb" d="M276,44 L334,44"/><text x="340" y="48" class="lbl-b">Q</text>
-      <path class="wb" d="M276,108 L334,108"/><text x="340" y="112" class="lbl-b">Q̄</text>
+      <text x="132" y="86" class="lbl-s">K=D̄</text>
+      <rect class="box-b" x="175" y="22" width="96" height="90"/>
+      <text x="200" y="72" class="lbl-b">JK-FF</text>
+      <text x="182" y="44" class="lbl-s">J</text>
+      <text x="182" y="96" class="lbl-s">K</text>
+      <path class="wb" d="M271,42 L328,42"/><text x="334" y="46" class="lbl-b">Q</text>
+      <path class="wb" d="M271,94 L328,94"/><text x="334" y="98" class="lbl-b">Q̄</text>
     `);
   },
 
