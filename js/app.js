@@ -833,7 +833,7 @@
   }
 
   /* ---------- Flashcards View ---------- */
-  const fcState = { filter: 'all', idx: 0, flipped: false };
+  const fcState = { filter: 'all', idx: 0, flipped: false, alwaysShow: false, view: 'card' };
 
   function renderFlashcards(mainEl) {
     const masteredCount = S.Flashcards.filter((c) => progress.fc[c.id] === 'ok').length;
@@ -864,6 +864,75 @@
     if (fcState.idx >= list.length) fcState.idx = 0;
     const card = list[fcState.idx];
     const isOk = progress.fc[card.id] === 'ok';
+    const showAns = fcState.alwaysShow || fcState.flipped;
+
+    const controlsHtml = `
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:14px;">
+        <div style="display:flex;gap:6px;flex-wrap:wrap;">
+          <button class="btn btn-sm ${fcState.filter === 'all' ? 'btn-primary' : ''}" id="fc-f-all">すべて (${S.Flashcards.length})</button>
+          <button class="btn btn-sm ${fcState.filter === 'unmastered' ? 'btn-warn' : ''}" id="fc-f-un">未マスターのみ (${S.Flashcards.length - masteredCount})</button>
+        </div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
+          <button class="btn btn-sm ${fcState.alwaysShow ? 'btn-ok' : ''}" id="fc-toggle-always">答えを最初から表示：${fcState.alwaysShow ? 'ON' : 'OFF'}</button>
+          <button class="btn btn-sm ${fcState.view === 'list' ? 'btn-primary' : ''}" id="fc-toggle-view">${fcState.view === 'list' ? '1枚ずつ表示へ' : '全問一覧で読む'}</button>
+        </div>
+      </div>
+    `;
+
+    const bodyHtml = fcState.view === 'list'
+      ? list.map((c, i) => {
+          const ok = progress.fc[c.id] === 'ok';
+          return `
+            <div class="topic-card" style="margin-bottom:14px;padding:16px 18px;border-left:4px solid ${ok ? 'var(--ok)' : 'var(--accent)'};">
+              <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;margin-bottom:8px;">
+                <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
+                  <span class="mono" style="font-size:12px;color:var(--ink-muted);font-weight:700;">#${i + 1}</span>
+                  <span class="tag tag-blue">${c.unit}</span>
+                  <span class="tag tag-warn">${c.tag}</span>
+                  ${ok ? '<span class="tag tag-ok">完璧済</span>' : ''}
+                </div>
+                <div style="display:flex;gap:6px;">
+                  <button class="btn btn-sm ${ok ? '' : 'btn-ok'}" data-list-master="${c.id}">${ok ? '未マスターに戻す' : '完璧！ ✓'}</button>
+                </div>
+              </div>
+              <div style="font-weight:700;font-size:15.5px;margin-bottom:10px;">${c.q}</div>
+              <div class="fc-answer" style="margin-top:8px;padding-top:10px;">${c.a.replace(/\n/g, '<br>')}</div>
+            </div>
+          `;
+        }).join('')
+      : `
+        <div class="fc-wrap">
+          <div style="display:flex;justify-content:flex-end;margin-bottom:8px;">
+            <span class="mono" style="font-size:13px;color:var(--ink-muted);">${fcState.idx + 1} / ${list.length}</span>
+          </div>
+
+          <div class="fc-card" id="fc-card-box">
+            <div>
+              <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                <span class="tag tag-blue">${card.unit}</span>
+                <span class="tag tag-warn">${card.tag}</span>
+                ${isOk ? '<span class="tag tag-ok">完璧済</span>' : ''}
+              </div>
+              <div class="fc-question">${card.q}</div>
+            </div>
+            ${showAns
+              ? `<div class="fc-answer">${card.a.replace(/\n/g, '<br>')}</div>`
+              : `<div style="color:var(--accent);font-size:13.5px;font-weight:700;margin-top:16px;">▶ タップ / クリックして解答を表示</div>`
+            }
+          </div>
+
+          <div class="fc-actions">
+            <div style="display:flex;gap:8px;">
+              <button class="btn btn-sm" id="fc-prev">← 前へ</button>
+              <button class="btn btn-sm" id="fc-next">次へ →</button>
+            </div>
+            <div style="display:flex;gap:8px;">
+              <button class="btn btn-sm btn-warn" id="fc-retry">もう一回</button>
+              <button class="btn btn-sm btn-ok" id="fc-master">完璧！ ✓</button>
+            </div>
+          </div>
+        </div>
+      `;
 
     mainEl.innerHTML = `
       <div class="page-header">
@@ -872,68 +941,56 @@
           <span class="tag">記述・定義・公式対策</span>
         </div>
         <h1>記述対策・重要語句フラッシュカード</h1>
-        <p>カードをクリックして答えを確認。「完璧！」と「もう一回」で進捗をブラウザに保存できます。</p>
+        <p>カードをクリックして答えを確認。「答えを最初から表示：ON」や「全問一覧で読む」で、答えを見ながらサクサク暗記することもできます。</p>
       </div>
 
-      <div class="fc-wrap">
-        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:12px;">
-          <div style="display:flex;gap:6px;">
-            <button class="btn btn-sm ${fcState.filter === 'all' ? 'btn-primary' : ''}" id="fc-f-all">すべて (${S.Flashcards.length})</button>
-            <button class="btn btn-sm ${fcState.filter === 'unmastered' ? 'btn-warn' : ''}" id="fc-f-un">未マスターのみ (${S.Flashcards.length - masteredCount})</button>
-          </div>
-          <span class="mono" style="font-size:13px;color:var(--ink-muted);">${fcState.idx + 1} / ${list.length}</span>
-        </div>
-
-        <div class="fc-card" id="fc-card-box">
-          <div>
-            <div style="display:flex;gap:6px;flex-wrap:wrap;">
-              <span class="tag tag-blue">${card.unit}</span>
-              <span class="tag tag-warn">${card.tag}</span>
-              ${isOk ? '<span class="tag tag-ok">完璧済</span>' : ''}
-            </div>
-            <div class="fc-question">${card.q}</div>
-          </div>
-          ${fcState.flipped
-            ? `<div class="fc-answer">${card.a.replace(/\n/g, '<br>')}</div>`
-            : `<div style="color:var(--accent);font-size:13.5px;font-weight:700;margin-top:16px;">▶ タップ / クリックして解答を表示</div>`
-          }
-        </div>
-
-        <div class="fc-actions">
-          <div style="display:flex;gap:8px;">
-            <button class="btn btn-sm" id="fc-prev">← 前へ</button>
-            <button class="btn btn-sm" id="fc-next">次へ →</button>
-          </div>
-          <div style="display:flex;gap:8px;">
-            <button class="btn btn-sm btn-warn" id="fc-retry">もう一回</button>
-            <button class="btn btn-sm btn-ok" id="fc-master">完璧！ ✓</button>
-          </div>
-        </div>
-      </div>
+      ${controlsHtml}
+      ${bodyHtml}
     `;
 
-    mainEl.querySelector('#fc-card-box').addEventListener('click', () => {
-      fcState.flipped = !fcState.flipped;
-      renderFlashcards(mainEl);
-    });
     mainEl.querySelector('#fc-f-all').addEventListener('click', () => { fcState.filter = 'all'; fcState.idx = 0; fcState.flipped = false; renderFlashcards(mainEl); });
     mainEl.querySelector('#fc-f-un').addEventListener('click', () => { fcState.filter = 'unmastered'; fcState.idx = 0; fcState.flipped = false; renderFlashcards(mainEl); });
-    mainEl.querySelector('#fc-prev').addEventListener('click', () => { fcState.idx = (fcState.idx - 1 + list.length) % list.length; fcState.flipped = false; renderFlashcards(mainEl); });
-    mainEl.querySelector('#fc-next').addEventListener('click', () => { fcState.idx = (fcState.idx + 1) % list.length; fcState.flipped = false; renderFlashcards(mainEl); });
-    mainEl.querySelector('#fc-retry').addEventListener('click', () => {
-      progress.fc[card.id] = 'retry';
-      saveProgress(progress);
-      fcState.idx = (fcState.idx + 1) % list.length;
-      fcState.flipped = false;
+    mainEl.querySelector('#fc-toggle-always').addEventListener('click', () => {
+      fcState.alwaysShow = !fcState.alwaysShow;
       renderFlashcards(mainEl);
     });
-    mainEl.querySelector('#fc-master').addEventListener('click', () => {
-      progress.fc[card.id] = 'ok';
-      saveProgress(progress);
-      fcState.idx = fcState.filter === 'unmastered' ? fcState.idx : (fcState.idx + 1) % list.length;
-      fcState.flipped = false;
+    mainEl.querySelector('#fc-toggle-view').addEventListener('click', () => {
+      fcState.view = fcState.view === 'list' ? 'card' : 'list';
       renderFlashcards(mainEl);
     });
+
+    if (fcState.view === 'list') {
+      mainEl.querySelectorAll('[data-list-master]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const id = btn.dataset.listMaster;
+          progress.fc[id] = progress.fc[id] === 'ok' ? 'retry' : 'ok';
+          saveProgress(progress);
+          renderFlashcards(mainEl);
+        });
+      });
+    } else {
+      mainEl.querySelector('#fc-card-box').addEventListener('click', () => {
+        if (fcState.alwaysShow) return;
+        fcState.flipped = !fcState.flipped;
+        renderFlashcards(mainEl);
+      });
+      mainEl.querySelector('#fc-prev').addEventListener('click', () => { fcState.idx = (fcState.idx - 1 + list.length) % list.length; fcState.flipped = false; renderFlashcards(mainEl); });
+      mainEl.querySelector('#fc-next').addEventListener('click', () => { fcState.idx = (fcState.idx + 1) % list.length; fcState.flipped = false; renderFlashcards(mainEl); });
+      mainEl.querySelector('#fc-retry').addEventListener('click', () => {
+        progress.fc[card.id] = 'retry';
+        saveProgress(progress);
+        fcState.idx = (fcState.idx + 1) % list.length;
+        fcState.flipped = false;
+        renderFlashcards(mainEl);
+      });
+      mainEl.querySelector('#fc-master').addEventListener('click', () => {
+        progress.fc[card.id] = 'ok';
+        saveProgress(progress);
+        fcState.idx = fcState.filter === 'unmastered' ? fcState.idx : (fcState.idx + 1) % list.length;
+        fcState.flipped = false;
+        renderFlashcards(mainEl);
+      });
+    }
   }
 
   /* ---------- Search ---------- */
